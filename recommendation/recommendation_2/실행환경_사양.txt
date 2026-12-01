@@ -1,0 +1,21 @@
+추천2 실행 환경 사양 (2026-11-10 기준, 결과 확인에 쓴 PC)
+
+CPU      12th Gen Intel(R) Core(TM) i7-12700
+RAM      32 GB
+STORAGE  SSD 500 GB + HDD 1 TB
+NIC      이더넷 (Realtek Gaming 2.5GbE Family Controller)
+OS       Microsoft Windows 11 Education (10.0.26200)
+GPU      사용하지 않음 (CPU 실행)
+
+기타 S/W (코드 실행에 필요한 패키지만. 나머지는 이 패키지를 설치할 때 함께 깔린다)
+  - python=3.14.5
+  - numpy==2.4.4
+  - pandas==3.0.3
+  - scipy==1.17.1
+  - scikit-learn==1.8.0
+  - torch==2.11.0+cpu
+  - POT==0.9.7.post1
+  - pyreadstat==1.3.7
+  - ipykernel==7.2.0
+  - nbclient==0.11.0
+  - nbformat==5.11.1
