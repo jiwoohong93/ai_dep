@@ -291,7 +291,7 @@ python intervention_region.py \
 
 ### School Data Mapping
 
-`bnns/data/school_data.csv`를 이용해 검증할 때는 다음처럼 매핑했습니다.
+`data.csv`를 이용해 검증할 때는 다음처럼 매핑했습니다.
 
 | Regional column | Source column |
 |---|---|
