@@ -1,0 +1,22 @@
+# 비공개 정보: DB 접속 정보와 내부 테이블명 (절대 커밋 금지)
+.env
+.env.*
+!.env.example
+configs/datasets/db.json
+
+# 학습된 모델 (download_weights.sh 로 내려받음)과 실행 결과
+release/
+output/
+results/
+wandb/
+
+# 데이터: 로컬에 둔 데이터 파일이 올라가지 않도록
+data/
+*.xlsx
+*.pkl
+
+# Python
+__pycache__/
+*.py[cod]
+*.log
+.ipynb_checkpoints/

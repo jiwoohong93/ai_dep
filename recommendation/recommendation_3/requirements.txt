@@ -1,0 +1,16 @@
+torch==2.5.1
+transformers==5.17.0
+tokenizers==0.23.2
+accelerate==1.15.0
+safetensors==0.8.0
+datasets==5.0.1
+optuna==5.0.0
+scikit-learn==1.7.2
+numpy==2.2.6
+pandas==2.3.3
+openpyxl==3.1.5
+gdown
+# 내부 DB 사용 시에만 필요
+SQLAlchemy==2.0.54
+PyMySQL==1.2.3
+python-dotenv>=1.0
