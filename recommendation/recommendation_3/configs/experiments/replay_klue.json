@@ -1,0 +1,21 @@
+{
+  "exp": "klue",
+  "checkpoint": "output/klue_old/best_model",
+  "ratio": [2, 1],
+  "lr": 1e-05,
+  "epochs": 3.0,
+  "bs": 16,
+  "warmup": 0.1,
+  "wd": 0.01,
+  "patience": 3,
+  "eval_steps": 100,
+  "val_size": 0.15,
+  "class_weights": [1.0, 1.7, 1.0],
+  "mine_hard": true,
+  "hard_boost": 2,
+  "new_model": "output/klue_new/best_model",
+  "klue_ratio": 0.0,
+  "input": "title",
+  "max_length": 128,
+  "seed": 43
+}

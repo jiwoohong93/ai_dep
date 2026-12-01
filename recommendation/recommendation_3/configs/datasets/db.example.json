@@ -1,0 +1,11 @@
+{
+  "source": "db",
+  "tables": {
+    "old": "<schema>.<기존 시기 학습 테이블>",
+    "test": "<schema>.<고정 테스트셋 테이블 (idx 컬럼 필수)>",
+    "new": "<schema>.<신규 시기 학습 테이블>"
+  },
+  "new_per_section": 10000,
+  "new_sample_seed": 42,
+  "test_add_klue": true
+}
