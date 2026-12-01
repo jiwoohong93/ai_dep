@@ -45,6 +45,16 @@
 
 ---
 
+## 학습된 모델
+
+```bash
+sh download_weights.sh
+```
+
+[Google Drive 폴더](https://drive.google.com/drive/folders/1SlGYKgBzRZbT-CaMQZfrnDDZr39P8pjO)의 두 파일이 `./release/` 에 내려받아집니다. 파일을 옮기거나 이름을 바꿀 필요는 없습니다.
+  
+---
+
 ## 방법
 
 ```text
