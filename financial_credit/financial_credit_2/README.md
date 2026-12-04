@@ -10,13 +10,28 @@
 - **제안 모델 (`metrics_transf`)**: 성별을 입력에서 제외한 HistGradientBoosting + LightGBM 앙상블을
   reweighing 가중치로 학습하고, 검증 분할에서 DEO 제약 아래 정확도가 가장 높은 단일 임계값을 적용합니다.
 
-## 결과 (credit_union, 시드 1–8 평균)
+## 결과 요약 (성능목표 대비 달성 수치)
 
-| 지표 | 목표 | 결과 |
-|:--|:--:|:--:|
-| 정확도 (데이터셋별 테스트 정확도의 평균) | ≥ 82 % | **83.72 ± 0.62 %** |
-| DEO ×100 = \|`equal_opportunity_difference`\| × 100 | < 5 | **0.71 ± 0.30** |
-| 정책 반영 하락률 | < 3 % | **0.04 %** |
+| 항목 | 단위 | 목표 | 달성 (ALINCredit) |
+|:--|:--:|:--:|:--:|
+| 예측정확도 (데이터셋별 테스트 정확도의 평균) | % | 82 이상 | **83.72 ± 0.62** |
+| 공정성 DEO ×100 = \|`equal_opportunity_difference`\| × 100 | – | 5 미만 | **0.71 ± 0.30** |
+| 정책 반영 성능 평균 하락률 | % | 3 미만 | **0.04** |
+
+- 모든 수치는 테스트 분할 기준이며, `credit_union`(신용 데이터 8종 통합)에서 시드 1–8로 실행한 평균입니다.
+- **정책 반영 성능 평균 하락률**은 공정성 보정을 적용하기 전과 후의 전체 테스트 정확도 차이입니다(81.79 % → 81.76 %).
+- 아래 [실행 명령어](#실행-명령어)의 `python evaluate.py --jobs 4`로 이 표를 재현할 수 있습니다.
+
+## 목차
+
+1. [결과 요약](#결과-요약-성능목표-대비-달성-수치) · [지표 정의](#지표-정의)
+2. [방법](#방법)
+3. [실행 환경](#실행-환경) · [설치](#설치)
+4. [데이터](#데이터) (다운로드 및 준비)
+5. [실행 명령어](#실행-명령어) (학습 및 평가)
+6. [프로젝트 구조](#프로젝트-구조)
+
+## 상세 결과 (credit_union, 시드 1–8 평균)
 
 `metrics/common_utils.compute_metrics` 출력 (전체 테스트 행 기준, 시드 평균):
 
@@ -83,6 +98,8 @@
 ```bash
 git clone https://github.com/jhoonjwa/ALINCredit.git && cd ALINCredit
 # 또는 배포 zip 사용 시: unzip ALINCredit.zip && cd ALINCredit
+# 또는 AI-DEP 통합 저장소 사용 시:
+#   git clone https://github.com/jiwoohong93/ai_dep.git && cd ai_dep/financial_credit/financial_credit_2
 
 conda create -n alincredit python=3.13 -y
 conda activate alincredit
@@ -100,6 +117,8 @@ python download_data.py
 - **zip 배포본**: 모든 데이터가 `./data`에 포함되어 있습니다.
 - **GitHub 저장소**: 용량이 큰 Prosper(86 MB), Home Credit(57 MB)를 제외한 데이터가 포함되어 있으며,
   이 두 파일은 `python download_data.py`가 자동으로 내려받습니다.
+- **학습된 모델**: `checkpoints/alincredit_seed1.joblib`(seed 1, 2.2 MB)이 저장소에 포함되어 있어 따로 내려받을 필요가 없습니다.
+  `python run_test.py --train`으로 모델을 다시 학습해 저장할 수 있습니다.
 
 각 데이터셋은 원 출처의 라이선스·이용 약관을 따릅니다.
 
