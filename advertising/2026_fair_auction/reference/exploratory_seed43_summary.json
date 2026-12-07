@@ -1,0 +1,109 @@
+{
+  "schema_version": 1,
+  "mode": "exploratory_arbitrary_mini_summary",
+  "sample_seed": 43,
+  "sample_fraction": 0.1,
+  "num_candidates": 3130,
+  "pair_count": 313,
+  "overlap_with_seed42": 28,
+  "new_pairs_vs_seed42": 285,
+  "input_snapshot": {
+    "file_count": 1821,
+    "size_bytes": 6903720063,
+    "source_manifest_sha256": "8938a199fa78f745897abe516144aba3f550e75173912e5174f757b16222ff3f",
+    "sample_manifest_sha256": "85d01cb2e4416f5e70725c835b6671ee164cee4552d35b966bddde9021da1828",
+    "input_manifest_sha256": "74918a33a1ed1fb4a8f32fc2b122e12fb77a199df9921c062a3d92a7b5b6afa0"
+  },
+  "candidate_run": {
+    "accepted": 281,
+    "rejected": 32,
+    "error": 0,
+    "wall_seconds": 355.4952528476715,
+    "config_sha256": "9ef73a92c83ac5e2449046c0769674c42c6b45588da95c092ddfc2ed94da289a",
+    "completion_sha256": "f41c1440ecadbe0d2243e210235feed75ec07d8132ecf4e7530af2c2c667c3a1",
+    "provenance_sha256": "d45c5817095d6de92540937015e6ee914cbf3b0ca3f0f605deed894bf63b1b5b"
+  },
+  "evaluations": [
+    {
+      "evaluator_seed": 42,
+      "num_successful": 303,
+      "num_failed": 10,
+      "failed_pairs": [
+        [1, 642],
+        [5, 419],
+        [8, 279],
+        [68, 89],
+        [89, 421],
+        [279, 280],
+        [280, 456],
+        [393, 588],
+        [492, 545],
+        [493, 836]
+      ],
+      "revenue_ratio_mean": [
+        1.0001614593175794,
+        0.9997256015865537,
+        0.9985827329927784,
+        0.992154520777004,
+        0.9801331477638465,
+        0.9725650738125287,
+        0.9797128548604521
+      ],
+      "revenue_ratio_std": [
+        0.017468144397741105,
+        0.017508199971115936,
+        0.01735211210093849,
+        0.017550895090724227,
+        0.017377547515330955,
+        0.017255615960256848,
+        0.0169001286881364
+      ],
+      "score": 0.9797128548604521,
+      "elapsed_seconds": 375.71872186660767,
+      "evaluation_contract_sha256": "b027dc6827d44e058c03c4432c068b9d30984bcb54e1df8d1d7c724305bf6f46",
+      "ratio_sha256": "56b7388ac3cfa2d517550d2ce33a014e5f82fe2f8cc430ef98941137e3690248",
+      "summary_sha256": "8cd781d9d9c69f4da8b47bed1d132373af78dffabd1b44393be67e02f23b7fde",
+      "experiment_sha256": "c4053dcb9d7d104f614c7c1e1462f6a01f0d98fe756d689509ff514fc0d7e87a"
+    },
+    {
+      "evaluator_seed": 43,
+      "num_successful": 304,
+      "num_failed": 9,
+      "failed_pairs": [
+        [5, 419],
+        [8, 279],
+        [68, 89],
+        [89, 421],
+        [279, 280],
+        [280, 456],
+        [393, 588],
+        [492, 545],
+        [493, 836]
+      ],
+      "revenue_ratio_mean": [
+        1.0001964906766843,
+        1.0001343257038795,
+        0.9986158895288209,
+        0.9921488564588901,
+        0.9800528177177553,
+        0.9726017314808111,
+        0.9798213250127119
+      ],
+      "revenue_ratio_std": [
+        0.017611001176256323,
+        0.01746462115786163,
+        0.01749360824139106,
+        0.01751602858604507,
+        0.017284445123958617,
+        0.017336268309493284,
+        0.01682471367280702
+      ],
+      "score": 0.9798213250127119,
+      "elapsed_seconds": 375.4809741973877,
+      "evaluation_contract_sha256": "b554af2b818c61fbd002f7a5bd1d1431ab555df0c17e3d0c71e708f7005d8da2",
+      "ratio_sha256": "d5e1f7824c818be8a0930710a61331381061781949dc8aa78d5857dc1ab9e954",
+      "summary_sha256": "63af9ca761936d4da1cee4568863aa8fddc10d4a13d5244e07335032d24c7ea7",
+      "experiment_sha256": "19801a344768b4d1754de8888e831895ccfbc7fe4d782adb7f5ffdba8c59e388"
+    }
+  ]
+}

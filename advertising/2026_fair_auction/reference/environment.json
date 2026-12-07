@@ -1,0 +1,21 @@
+{
+  "accepted_run": {
+    "platform": "Linux-5.4.0-153-generic-x86_64-with-glibc2.31",
+    "python": "3.9.13",
+    "python_compiler": "GCC 11.2.0"
+  },
+  "numpy": {
+    "version": "1.21.5",
+    "distribution": "Anaconda 2022.10 environment",
+    "blas": "Intel MKL (mkl_rt, pthread)",
+    "simd_baseline": "SSE,SSE2,SSE3",
+    "simd_found": "SSSE3,SSE41,POPCNT,SSE42,AVX,F16C,FMA3,AVX2"
+  },
+  "scipy": {
+    "version": "1.11.4",
+    "distribution": "user-local CPython 3.9 manylinux wheel",
+    "blas": "OpenBLAS 0.3.21.dev, HASWELL, MAX_THREADS=2",
+    "build_compiler": "GCC 10.2.1"
+  },
+  "warning": "This is a historical hybrid binary environment. requirements.txt pins API versions but does not reconstruct these exact NumPy/SciPy binary builds. The full reproduction's golden status, seven-vector, failure-cohort, and per-auction ratio hash gates are the final compatibility check."
+}
