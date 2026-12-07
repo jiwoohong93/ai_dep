@@ -1,0 +1,5 @@
+# Historical accepted-run environment. SciPy 1.11.4 declares NumPy >=1.21.6,
+# while the actual run used NumPy 1.21.5. Install this lock with --no-deps as
+# documented in README.md when exact historical reproduction is required.
+numpy==1.21.5
+scipy==1.11.4
