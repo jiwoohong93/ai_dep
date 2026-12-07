@@ -1,0 +1,6 @@
+{
+  "use_text": true,
+  "use_content": false,
+  "exp_name": "F5TTS_v1_Base",
+  "tokenizer": "pinyin"
+}

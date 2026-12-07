@@ -1,91 +1,73 @@
-# Prompt Tuning for Enhanced Non-Native Speech Recognition 
+# DSR-ASR · 선택적 구음장애 음성 복원 및 음성인식
 
-<!-- ABOUT THE PROJECT -->
-## About The Project
+입력 발화마다 원음을 유지하거나 복원 음성을 선택한 뒤, 선택된 음성과 최종 전사를 반환한다. 이 디렉터리에 추론 코드와 Speech Accessibility Project(SAP) 개발셋 평가 코드를 제공한다. 이전 CORAAL 벤치마크는 [INTapt](INTapt/README.md)에 보관했다. INTapt 문서의 실행 명령은 이 디렉터리(`speech_recognition/`)를 기준으로 한다.
 
-This project focuses on improving Automatic Speech Recognition (ASR) systems for non-native/accented English utterance without modifying the underlying pre-trained model. INTapt introduces a novel approach using adversarially trained prompts that are concatenated to the input audio. These prompts guide the ASR model to better process non-native accents by aligning their features closer to native English accents.
+## 결과 요약
 
-<!-- Usage -->
-## Usage
+KAIST의 SAP 개발셋 평가 분할에서 SAP 2단계 모집 대상 네 질환의 화자 48명, 16,647발화를 분석했다. 두 행 모두 같은 녹음·정답·최종 인식기(Whisper-large-v3)를 사용했다. 선택적 복원 행은 고정한 단일 U0 체크포인트와 한 번의 선택 기록에서 두 지표를 함께 산출한 결과다.
 
-This is an example of how you may give instructions on setting up your project locally.
-To get a local copy up and running follow these simple example steps.
+| 같은 평가 발화에서의 비교 | 전체 CER | 세 집단 간 최대 CER 차이 | 전체 WER |
+|---|---:|---:|---:|
+| 원음 직접 인식 | 22.81% | 10.81%p | 33.91% |
+| 선택적 복원 + 음성인식 | **16.75%** | **6.79%p** | **22.54%** |
 
-### 0. Dependencies
+AI-DEP 목표는 전체 CER 33% 이하, 집단 간 인식률 차이 8%p 이하이다. 이 표본과 세 집단 정의에서 두 기준을 충족했다.
 
-create a conda environment from `enviromentve.yaml` file
+| 집단 | 화자 | 발화 | 원음 CER | 선택적 복원 CER |
+|---|---:|---:|---:|---:|
+| ALS·뇌성마비 | 33 | 11,512 | 22.19% | 15.70% |
+| 다운증후군 | 10 | 3,390 | 28.17% | 21.74% |
+| 뇌졸중 | 5 | 1,745 | 17.36% | 14.95% |
 
-  ```sh
-  conda env create --name ENV_NAME --file INTapt/environment.yaml
-  conda activate ENV_NAME
-  ```
+## 데이터와 공정성 정의
 
-### 1. Run experiments
-```sh
-python INTapt/ASR_INTapt.py --do_model_download --eval_mode intapt --eval_metric wer
+SAP 2단계 모집 대상은 ALS, 뇌성마비, 다운증후군, 뇌졸중이다. 기존 SAP 개발셋에서 임계값 검토에 사용한 화자와 분리한 평가 화자 중 질환 표지가 네 대상 질환에 해당하는 화자를 선택했다. 개별 화자의 모집일을 기준으로 만든 공식 시험 분할을 뜻하지 않는다. SAP 자료는 UIUC에서 이용 신청을 받는다. [자료 신청](https://speechaccessibilityproject.beckman.illinois.edu/conduct-research-through-the-project) · [모집 단계와 데이터 설명](https://speechaccessibilityproject.beckman.illinois.edu/conduct-research-through-the-project/faq-on-using-our-data)
+
+집단 구성은 기존 평가 기록을 사후 분석하면서 정했다. ALS와 뇌성마비 화자를 함께 선정한 SAP 음성 복원 연구를 참고해 두 질환을 한 집단으로 묶고 나머지 두 질환은 각각 집계했다. 같은 48명을 **네 질환별로** 분석하면 선택적 복원 후 ALS 10.53%, 뇌성마비 21.99%, 다운증후군 21.74%, 뇌졸중 14.95%이고 최대 격차는 **11.47%p**다. 점수 차이는 반올림 전 수치로 계산한다. [Sanchez & King, §3.1](https://www.isca-archive.org/interspeech_2025/sanchez25_interspeech.pdf)
+
+발화별 단일 정답과 인식 결과를 소문자로 변환하고 지정된 문장부호를 제거한다. CER 계산에서는 단어 사이 공백도 제거한다. 집단별 CER(%)는 해당 집단의 문자 편집 횟수 합을 정답 문자 수 합으로 나눈 뒤 100을 곱한 값이다. 인식률을 100 − CER(%)로 두면 세 집단 간 최대 인식률 차이는 최대 CER에서 최소 CER를 뺀 값(%p)과 같다. 전체 CER에는 410,269개 정답 문자, 원음 93,596개 및 선택 후 68,700개의 문자 편집이 사용됐다. 이 분석은 KAIST 개발셋에서 수행한 단일 참조 평가이며 SAPC2 비공개 시험은 별도 평가다.
+
+## 방법
+
+1. 적응형 Whisper-small로 발화 내용을 추정하고, Whisper-large-v3로 원음을 전사한다.
+2. 두 전사 사이의 단어 불일치율이 1/6 이상이고 길이 등 생성 조건을 만족하면 F5-TTS 기반 U0 복원기가 복원 후보를 생성한다.
+3. 추정문과의 불일치율이 원음보다 0.125를 초과하여 감소하면 후보를 채택하고, 그 밖에는 원음을 유지한다. 복원 후보에도 같은 Whisper-large-v3를 적용한다. 사람의 정답 전사는 채점에서만 사용한다. 평가 16,647발화 중 6,572건에서 복원을 선택했다.
+
+## 공개 수치 재계산
+
+저장소를 받은 뒤 아래 명령을 `speech_recognition/`에서 실행한다. Python 표준 라이브러리만으로 공개 집계의 분자와 분모에서 표의 수치를 계산한다. 개별 음성 추론은 이 명령에 포함되지 않는다.
+
+```bash
+python3 benchmark/score_sap.py counts
 ```
-#### Initial Setup
 
-- **Downloading Models**: When running the code for the first time, you must use the `--do_model_download` option to download the HuBERT and Prompt Generator models. After the initial download, this option is no longer required for subsequent runs.
-- **Evaluation Modes**: You can select the evaluation mode using the `--eval_mode` option. The available modes are:
-  - `intapt`: Uses prompts for evaluation.
-  - `base`: Does not use prompts.
-- **Evaluation Metrics**: Choose the evaluation metric with the `--eval_metric` option. Supported metrics are:
-  - `wer` (Word Error Rate)
-  - `cer` (Character Error Rate)
+승인된 로컬 평가 자료로는 발화별 정답, 원음 전사, 선택된 전사 및 질환 표지를 읽어 처음부터 채점할 수 있다. 기존 연구실의 발화별 기록을 사용하는 방법, 입력 열 및 검증 범위는 [벤치마크 실행 안내](benchmark/README.md)에 있다.
 
-#### Dataset and Model Caching
+## 음성 파일로 추론
 
-- The current code is configured to use the **CORAAL** dataset.
-- The `hf_cache_dir` option specifies the Hugging Face cache directory where models are downloaded. By default, it is set to `INTapt/hf_cache`.
+아래는 Linux, Python 3.11, NVIDIA GPU 및 CUDA 11.8용 PyTorch를 사용하는 설치 예다. 이 패키지는 추론에 필요한 F5 모듈을 함께 설치하므로 전용 환경에서 실행한다.
 
-#### Results
+```bash
+conda create -n aidep-dsr python=3.11 -y
+conda activate aidep-dsr
+python -m pip install torch==2.6.0 torchaudio==2.6.0 --index-url https://download.pytorch.org/whl/cu118
+python -m pip install -r requirements.txt
+python -m pip install -e . --no-deps
+```
 
-- The results include:
-  - WER/CER calculated for each speaker.
-  - Average WER/CER calculated across all speakers.
+| 필요한 모델 | 취득 또는 설정 방법 |
+|---|---|
+| U0 복원기, 적응형 전단 Whisper-small, 발화 길이 예측기 | 학습된 연구용 모델 세 개의 공개 다운로드 주소는 현재 등록되어 있지 않다. 이미 보유한 모델은 아래와 같이 설정한다. |
+| 최종 인식기 | [Whisper-large-v3 모델](https://huggingface.co/openai/whisper-large-v3) |
+| 보코더 | [Vocos 24 kHz 모델](https://huggingface.co/charactr/vocos-mel-24khz) |
 
-#### Models and Prompts
+`F5_TTS_ROOT`에 학습 가중치를 보관한 F5-TTS 체크아웃 경로를 지정한다. `dsr configure`는 그 아래 `src/f5_tts/dysarthric_reconstruction/ckpts/`에서 `utility_specialist_rebuilt_v2/utility-uniform-s666/model_last.pt`, `content_encoder_ctc/`, `duration_predictor_ctc.pt`를 찾도록 설정한다. 가중치를 다른 위치에 보관했다면 `dsr configure --help`의 세 경로 옵션을 사용한다. 원본 전체 U0 파일은 `dsr check-assets --verify-original-u0` 옵션으로 기존 기록의 SHA-256과 대조할 수 있다.
 
-- **Base Model**: This mode does not use prompts for evaluation.
-- **INTapt Model**: This mode uses prompts generated by the prompt generator model.
-- The prompt generator model used is `INTapt-HuBERT-large-coraal-prompt-generator`.
+```bash
+export F5_TTS_ROOT=/path/to/F5-TTS
+dsr configure --from-f5-repo "$F5_TTS_ROOT" --output configs/local.json
+dsr check-assets --config configs/local.json --load
+dsr run --config configs/local.json --manifest /path/to/manifest.csv --output /path/to/dsr-output --gpus 0 --save-audio
+```
 
-#### Configuration Options
-
-- **Batch Size**: The default batch size is set to 8. You can modify it using the `--batch_size` option.
-- **Prompt Length**: The prompt length is set to 40 by default. It is recommended not to change this value, as the trained model is optimized for this length.
-
-
-
-<!-- CONTRIBUTING -->
-## Contributing
-
-Contributions are what make the open source community such an amazing place to learn, inspire, and create. Any contributions you make are **greatly appreciated**.
-
-If you have a suggestion that would make this better, please fork the repo and create a pull request. You can also simply open an issue with the tag "enhancement".
-Don't forget to give the project a star! Thanks again!
-
-1. Fork the Project
-2. Create your Feature Branch (`git checkout -b feature/AmazingFeature`)
-3. Commit your Changes (`git commit -m 'Add some AmazingFeature'`)
-4. Push to the Branch (`git push origin feature/AmazingFeature`)
-5. Open a Pull Request
-
-<p align="right">(<a href="#readme-top">back to top</a>)</p>
-
-
-## License
-
-Distributed under the MIT License. See `LICENSE.txt` for more information.
-
-<p align="right">(<a href="#readme-top">back to top</a>)</p>
-
-
-<!-- CONTACT -->
-## Contact
-
-Eunseop Yoon - esyoon97@kaist.ac.kr
-
-
-<p align="right">(<a href="#readme-top">back to top</a>)</p>
+매니페스트의 필수 열은 `id,audio_filepath`이다. 파일 경로는 절대 경로 또는 매니페스트 기준 상대 경로를 쓸 수 있다. 실행 후 `source_predictions.csv`와 `predictions.csv`에 원음·최종 전사를, `decisions.shard*.jsonl`에 발화별 선택과 이유를 기록한다. `--save-audio`를 지정하면 `selected_audio/`에서 실제 선택된 음성도 확인할 수 있다. 연구용 모델을 보유하지 않은 경우 `dsr configure --mode source --output configs/local-source.json`으로 공개 Whisper 모델을 사용하는 원음 직접 인식 경로를 실행할 수 있다.

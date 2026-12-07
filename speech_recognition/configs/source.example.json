@@ -1,0 +1,5 @@
+{
+  "schema_version": 1,
+  "mode": "source",
+  "audit_asr": "openai/whisper-large-v3"
+}
