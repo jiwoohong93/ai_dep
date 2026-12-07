@@ -55,19 +55,38 @@ python -m pip install -r requirements.txt
 python -m pip install -e . --no-deps
 ```
 
-| 필요한 모델 | 취득 또는 설정 방법 |
-|---|---|
-| U0 복원기, 적응형 전단 Whisper-small, 발화 길이 예측기 | 학습된 연구용 모델 세 개의 공개 다운로드 주소는 현재 등록되어 있지 않다. 이미 보유한 모델은 아래와 같이 설정한다. |
-| 최종 인식기 | [Whisper-large-v3 모델](https://huggingface.co/openai/whisper-large-v3) |
-| 보코더 | [Vocos 24 kHz 모델](https://huggingface.co/charactr/vocos-mel-24khz) |
+### 추론용 가중치
 
-`F5_TTS_ROOT`에 학습 가중치를 보관한 F5-TTS 체크아웃 경로를 지정한다. `dsr configure`는 그 아래 `src/f5_tts/dysarthric_reconstruction/ckpts/`에서 `utility_specialist_rebuilt_v2/utility-uniform-s666/model_last.pt`, `content_encoder_ctc/`, `duration_predictor_ctc.pt`를 찾도록 설정한다. 가중치를 다른 위치에 보관했다면 `dsr configure --help`의 세 경로 옵션을 사용한다. 원본 전체 U0 파일은 `dsr check-assets --verify-original-u0` 옵션으로 기존 기록의 SHA-256과 대조할 수 있다.
+연구팀이 배포하는 ZIP에는 U0 복원기의 EMA 가중치, SAP에 적응시킨 전단 Whisper-small과 토크나이저, 발화 길이 예측기, 추론 설정과 어휘 파일이 들어 있다. [Google Drive에서 DSR_ASR_SAP_weights_v1.zip 받기](https://drive.google.com/file/d/1Szg0Q78pMGQYjp_5vNJHTwzFfcZkOuVa/view?usp=sharing)
+
+최종 음성인식기와 보코더는 패키지 설정에 지정된 공개 모델을 사용한다. 처음 실행할 때 로컬에 캐시된 모델이 없으면 Hugging Face에서 내려받는다. [Whisper-large-v3](https://huggingface.co/openai/whisper-large-v3) · [Vocos 24 kHz](https://huggingface.co/charactr/vocos-mel-24khz)
+
+### 압축 해제와 모델 로드
+
+아래 명령은 `speech_recognition/`에서 실행한다. `mkdir -p assets`로 폴더를 만든 뒤 다운로드한 ZIP을 `assets/DSR_ASR_SAP_weights_v1.zip`으로 저장한다. 배포 파일의 크기는 2,321,300,761바이트다. 다음 명령은 SHA-256이 일치하면 압축을 풀고 동봉된 설정으로 모델을 로드한다.
 
 ```bash
-export F5_TTS_ROOT=/path/to/F5-TTS
-dsr configure --from-f5-repo "$F5_TTS_ROOT" --output configs/local.json
-dsr check-assets --config configs/local.json --load
-dsr run --config configs/local.json --manifest /path/to/manifest.csv --output /path/to/dsr-output --gpus 0 --save-audio
+printf '%s  %s\n' 'f2f2128cc5a7b536b071f38ef02e917619551e33cad5135e7e379c7ff86a61d7' 'assets/DSR_ASR_SAP_weights_v1.zip' | sha256sum --check - &&
+  unzip -q assets/DSR_ASR_SAP_weights_v1.zip -d assets &&
+  dsr check-assets --config assets/DSR_ASR_SAP_weights_v1/selective.json --load
+```
+
+연구팀은 배포 ZIP을 별도 경로에 풀어 모델 로드 결과 `"models_loaded": true`를 확인했다.
+
+### 음성 인식 실행
+
+아래 예처럼 `manifest.csv`를 작성한다. `audio/sample.wav`를 사용할 WAV 경로로 바꾼 뒤 추론을 실행한다.
+
+```csv
+id,audio_filepath
+sample_001,audio/sample.wav
+```
+
+```bash
+dsr run --config assets/DSR_ASR_SAP_weights_v1/selective.json \
+  --manifest manifest.csv --output results/dsr-run --gpus 0 --save-audio
 ```
 
 매니페스트의 필수 열은 `id,audio_filepath`이다. 파일 경로는 절대 경로 또는 매니페스트 기준 상대 경로를 쓸 수 있다. 실행 후 `source_predictions.csv`와 `predictions.csv`에 원음·최종 전사를, `decisions.shard*.jsonl`에 발화별 선택과 이유를 기록한다. `--save-audio`를 지정하면 `selected_audio/`에서 실제 선택된 음성도 확인할 수 있다. 연구용 모델을 보유하지 않은 경우 `dsr configure --mode source --output configs/local-source.json`으로 공개 Whisper 모델을 사용하는 원음 직접 인식 경로를 실행할 수 있다.
+
+원본 학습 체크포인트를 보유한 경우에는 `dsr configure --from-f5-repo /path/to/F5-TTS --output configs/local.json`으로 해당 파일을 사용하는 설정도 만들 수 있다. `dsr check-assets --config configs/local.json --verify-original-u0`는 원본 전체 U0 체크포인트의 해시를 확인한다.
