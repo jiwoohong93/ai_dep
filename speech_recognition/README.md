@@ -11,7 +11,7 @@ KAIST의 SAP 개발셋 평가 분할에서 SAP 2단계 모집 대상 네 질환�
 | 원음 직접 인식 | 22.81% | 10.81%p | 33.91% |
 | 선택적 복원 + 음성인식 | **16.75%** | **6.79%p** | **22.54%** |
 
-AI-DEP 목표는 전체 CER 33% 이하, 집단 간 인식률 차이 8%p 이하이다. 이 표본과 세 집단 정의에서 두 기준을 충족했다.
+과제의 정확도 기준은 전체 CER 33% 이하, 공정성 기준은 계층 간 인식률 차이 8%p 이하이다. 여기서는 아래 세 집단을 계층으로 두고, 세 집단의 최고 CER와 최저 CER 사이의 차이를 계층 간 인식률 차이로 계산했다. 이 표본에서 두 기준을 충족했다.
 
 | 집단 | 화자 | 발화 | 원음 CER | 선택적 복원 CER |
 |---|---:|---:|---:|---:|
@@ -21,9 +21,19 @@ AI-DEP 목표는 전체 CER 33% 이하, 집단 간 인식률 차이 8%p 이하�
 
 ## 데이터와 공정성 정의
 
-SAP 2단계 모집 대상은 ALS, 뇌성마비, 다운증후군, 뇌졸중이다. 기존 SAP 개발셋에서 임계값 검토에 사용한 화자와 분리한 평가 화자 중 질환 표지가 네 대상 질환에 해당하는 화자를 선택했다. 개별 화자의 모집일을 기준으로 만든 공식 시험 분할을 뜻하지 않는다. SAP 자료는 UIUC에서 이용 신청을 받는다. [자료 신청](https://speechaccessibilityproject.beckman.illinois.edu/conduct-research-through-the-project) · [모집 단계와 데이터 설명](https://speechaccessibilityproject.beckman.illinois.edu/conduct-research-through-the-project/faq-on-using-our-data)
+SAP 2단계 모집 대상은 ALS, 뇌성마비, 다운증후군, 뇌졸중이다. 기존 SAP 개발셋에서 임계값 검토에 사용한 화자와 분리한 평가 화자 중 질환 표지가 네 대상 질환에 해당하는 화자를 선택했다. 개별 화자의 모집일을 기준으로 만든 공식 시험 분할을 뜻하지 않는다.
 
-집단 구성은 기존 평가 기록을 사후 분석하면서 정했다. ALS와 뇌성마비 화자를 함께 선정한 SAP 음성 복원 연구를 참고해 두 질환을 한 집단으로 묶고 나머지 두 질환은 각각 집계했다. 같은 48명을 **네 질환별로** 분석하면 선택적 복원 후 ALS 10.53%, 뇌성마비 21.99%, 다운증후군 21.74%, 뇌졸중 14.95%이고 최대 격차는 **11.47%p**다. 점수 차이는 반올림 전 수치로 계산한다. [Sanchez & King, §3.1](https://www.isca-archive.org/interspeech_2025/sanchez25_interspeech.pdf)
+Wagner 등이 분석한 2024년 11월 30일자 SAP 배포본에서는 녹음 자료의 약 74%가 파킨슨병 화자의 음성이었다. 이 평가는 SAP 2단계에서 모집을 시작해 해당 배포본에서 녹음 자료가 상대적으로 적었던 네 질환에 초점을 두었다. [Wagner et al., Interspeech 2025](https://www.isca-archive.org/interspeech_2025/wagner25_interspeech.pdf)
+
+SAP 자료는 Speech Accessibility Project에서 이용 신청을 받는다. [자료 신청](https://speechaccessibilityproject.beckman.illinois.edu/conduct-research-through-the-project) · [모집 단계와 데이터 설명](https://speechaccessibilityproject.beckman.illinois.edu/conduct-research-through-the-project/faq-on-using-our-data)
+
+세 집단은 개발셋 평가 결과를 분석하면서 SAP 모집 이력과 선행 복원 연구를 토대로 정했다. 화자의 원인 질환 표지를 사용해 다음과 같이 집계했다.
+
+- **ALS와 뇌성마비**는 모두 말하기에 필요한 근육의 운동 조절에 영향을 줄 수 있다. TORGO 자료에 포함된 구음장애 화자의 원인 질환은 뇌성마비와 ALS다. SAP 음성 복원 연구에서도 구음장애가 나타날 가능성이 높은 두 질환의 화자를 함께 선택했다. [Rudzicz et al., 2012](https://doi.org/10.1007/s10579-011-9145-0) · [Sanchez & King, §3.1](https://www.isca-archive.org/interspeech_2025/sanchez25_interspeech.pdf)
+- **다운증후군 화자**는 음성, 말소리, 유창성과 운율, 명료도 등 말 산출의 여러 측면에서 어려움이 보고되어 따로 집계했다. [Kent & Vorperian, 2013](https://doi.org/10.1044/1092-4388(2012/12-0148))
+- **뇌졸중 화자**는 후천적 뇌 손상에 따른 구음장애를 살펴보기 위해 따로 집계했다. 급성 허혈성 뇌졸중 환자를 조사한 연구에서도 구음장애의 유형과 정도는 환자마다 달랐다. [De Cock et al., 2021](https://doi.org/10.1111/1460-6984.12607)
+
+같은 48명을 **네 질환별로** 분석하면 선택적 복원 후 ALS 10.53%, 뇌성마비 21.99%, 다운증후군 21.74%, 뇌졸중 14.95%이고 최대 격차는 **11.47%p**다. 점수 차이는 반올림 전 수치로 계산한다.
 
 발화별 단일 정답과 인식 결과를 소문자로 변환하고 지정된 문장부호를 제거한다. CER 계산에서는 단어 사이 공백도 제거한다. 집단별 CER(%)는 해당 집단의 문자 편집 횟수 합을 정답 문자 수 합으로 나눈 뒤 100을 곱한 값이다. 인식률을 100 − CER(%)로 두면 세 집단 간 최대 인식률 차이는 최대 CER에서 최소 CER를 뺀 값(%p)과 같다. 전체 CER에는 410,269개 정답 문자, 원음 93,596개 및 선택 후 68,700개의 문자 편집이 사용됐다. 이 분석은 KAIST 개발셋에서 수행한 단일 참조 평가이며 SAPC2 비공개 시험은 별도 평가다.
 
