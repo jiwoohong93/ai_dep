@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "dsr-asr-standalone"
+version = "0.1.0"
+description = "Selective dysarthric speech reconstruction and recognition"
+readme = "README.md"
+requires-python = ">=3.11,<3.13"
+license = {text = "MIT"}
+dependencies = []
+
+[project.optional-dependencies]
+inference = [
+    "torch>=2.6,<2.7", "torchaudio>=2.6,<2.7",
+    "transformers==5.0.0", "huggingface-hub==1.4.0",
+    "safetensors==0.7.0", "vocos==0.1.0", "torchdiffeq==0.2.5",
+    "einops==0.8.2", "soundfile==0.13.1", "numpy>=1.26,<3",
+    "x-transformers==1.44.8", "librosa==0.11.0", "pypinyin==0.55.0", "rjieba==0.2.2",
+]
+
+[project.scripts]
+dsr = "dsr_pipeline.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+dsr_pipeline = ["data/*.txt", "data/*.json"]

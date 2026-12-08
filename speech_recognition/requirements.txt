@@ -1,0 +1,13 @@
+# Install PyTorch 2.6.0 and matching torchaudio first (see README).
+transformers==5.0.0
+huggingface-hub==1.4.0
+safetensors==0.7.0
+vocos==0.1.0
+torchdiffeq==0.2.5
+einops==0.8.2
+soundfile==0.13.1
+numpy>=1.26,<3
+x-transformers==1.44.8
+librosa==0.11.0
+pypinyin==0.55.0
+rjieba==0.2.2

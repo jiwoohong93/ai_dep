@@ -1,0 +1,6 @@
+# Install with the parent requirements.txt and the local dsr-asr-standalone package.
+accelerate==1.12.0
+ema-pytorch==0.7.9
+jiwer==4.0.0
+numpy==2.3.5
+wandb==0.31.3
