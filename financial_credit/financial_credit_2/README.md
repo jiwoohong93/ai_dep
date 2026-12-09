@@ -117,7 +117,7 @@ python download_data.py
 - **zip 배포본**: 모든 데이터가 `./data`에 포함되어 있습니다.
 - **GitHub 저장소**: 용량이 큰 Prosper(86 MB), Home Credit(57 MB)를 제외한 데이터가 포함되어 있으며,
   이 두 파일은 `python download_data.py`가 자동으로 내려받습니다.
-- **학습된 모델**: `checkpoints/alincredit_seed1.joblib`(seed 1, 2.2 MB)이 저장소에 포함되어 있어 따로 내려받을 필요가 없습니다.
+- **학습된 모델**: `checkpoints/alincredit_seed1.joblib`(seed 1, 2.2 MB)이 저장소에 포함되어 있어 따로 내려받을 필요가 없습니다. 파일만 따로 받으려면 [다운로드 링크](https://github.com/jhoonjwa/ALINCredit/raw/main/checkpoints/alincredit_seed1.joblib)를 사용합니다 (SHA-256 `fd1f8397189655b4b2ac0b89894174dd578b71e654408260bb136efacd95f8ab`).
   `python run_test.py --train`으로 모델을 다시 학습해 저장할 수 있습니다.
 
 각 데이터셋은 원 출처의 라이선스·이용 약관을 따릅니다.
