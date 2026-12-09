@@ -1,0 +1,16 @@
+{
+  "item": "deo",
+  "ckpt_dir": "checkpoints/alinmed_s42",
+  "fair": {
+    "acc": 0.9406392694063926,
+    "deo": 0.01847581042211921,
+    "tpr_f": 0.9798657718120806,
+    "tpr_m": 0.9613899613899614
+  },
+  "tpr_f_hits": 146,
+  "tpr_f_n": 149,
+  "tpr_m_hits": 249,
+  "tpr_m_n": 259,
+  "value": 1.847581042211921,
+  "passed": true
+}
