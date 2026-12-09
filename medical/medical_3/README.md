@@ -76,7 +76,7 @@ python performance_targets/download_nih_subset.py
 | `fair.pt` (정책 적용 모델) | 346 MB | `e8a0b196de29b6db6fa89df542ec2d831cd29f2e2a82b62f8921cc95425b7143` |
 | `nofair.pt` (정책 미적용 모델) | 346 MB | `8bbc7c46af651fa35fadfeabef5167372cbfd072234c2ee9104a367c9e4fcb78` |
 
-[Google Drive에서 내려받기](GOOGLE_DRIVE_LINK) 후 아래 위치에 둡니다.
+[Google Drive에서 내려받기](https://drive.google.com/drive/folders/1TGhOdzqQwN1ZoezOTnhe7QiBcnZr8xfd?usp=sharing) 후 아래 위치에 둡니다.
 
 ```
 medical/medical_3/checkpoints/alinmed_s42/fair.pt
