@@ -218,7 +218,8 @@ ALINCredit/
 ├── evaluate.py
 ├── run_test.py                           # 공인시험용 실행 스크립트
 ├── requirements.txt
-└── LICENSE
+├── LICENSE
+└── ALINGermanCredit_V1.0/                # 이전 버전 코드 (ALINGermanCredit V1.0, 2024)
 ```
 
 ## 라이선스
