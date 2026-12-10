@@ -1,0 +1,38 @@
+{
+  "dataset": "ML-1M",
+  "data_path": "/home/baekrok/Recommender/Glocal_K/data",
+  "run_dir": "/home/baekrok/Recommender/Glocal_K/results_torch/FINAL_fairness_N2",
+  "frac": 0.1,
+  "seed": 1234,
+  "torch_seed": 0,
+  "num_models": 2,
+  "ensemble_basis": "last",
+  "initial_seeds": [
+    0,
+    1
+  ],
+  "device": "cuda:0",
+  "optimizer": "lbfgs",
+  "lr": 1.0,
+  "lambda_dee": 0.5,
+  "dee_threshold": 3.0,
+  "map_threshold": 4.0,
+  "dee_bandwidth": 0.01,
+  "dee_huber_delta": 0.01,
+  "hyperparameters": {
+    "n_hid": 700,
+    "n_dim": 5,
+    "n_layers": 2,
+    "gk_size": 5,
+    "lambda_2": 80.0,
+    "lambda_s": 0.018,
+    "iter_p": 50,
+    "iter_f": 10,
+    "epoch_p": 20,
+    "epoch_f": 30,
+    "dot_scale": 0.5,
+    "history_size": 10,
+    "normalize": "none",
+    "pooling": "average"
+  }
+}

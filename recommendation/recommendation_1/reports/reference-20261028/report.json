@@ -1,0 +1,235 @@
+{
+  "algorithm": "DEE-MC",
+  "evaluated_utc": "2026-10-28T08:31:26.616323+00:00",
+  "comparison": {
+    "baseline": "MF reference (no fairness regularization)",
+    "final": "DEE-regularized GLocal-K SWA ensemble + 15% MF",
+    "matched_dee_ablation": false,
+    "interpretation": "Different backbones; differences are not attributable solely to DEE."
+  },
+  "formula": "0.85 * mean(GLocal-K_1, GLocal-K_2) + 0.15 * MF; original float64 accumulation/float32 boundaries; final clip [1,5]",
+  "config": {
+    "algorithm": "DEE-MC",
+    "source_directory": "original/AI_DEP_minimal",
+    "inference_config": "inference_config.json",
+    "baseline": "mf_reference",
+    "classification_threshold": 3.0,
+    "threads": 8,
+    "criteria": {
+      "test_rmse_lt": 0.82,
+      "dee_lt": 0.05
+    }
+  },
+  "inference_config": {
+    "dataset": "ML-1M",
+    "data_dir": "data/MovieLens_1M",
+    "original_config": "results_torch/FINAL_fairness_N2/config.json",
+    "glocal_checkpoints": [
+      "results_torch/FINAL_fairness_N2/models/model_001.pt",
+      "results_torch/FINAL_fairness_N2/models/model_002.pt"
+    ],
+    "mf_checkpoint": "results_torch/FINAL_fairness_N2/models/mf_model.pt",
+    "split_artifact": "data/split_indices.npz",
+    "split_manifest": "data/split_manifest.json",
+    "split_seed": 1234,
+    "test_fraction": 0.1,
+    "index_order": "ascending original user ID and ascending original movie ID; matrix rows=movies, columns=users",
+    "ensemble_dtype": "float64 average then float32, matching original",
+    "blend_dtype": "float64 weighted sum then float32, matching original",
+    "blend_weight": 0.15,
+    "clip_min": 1.0,
+    "clip_max": 5.0,
+    "dee_threshold": 3.0,
+    "mf_training": {
+      "k": 32,
+      "reg": 0.08,
+      "epochs": 50,
+      "lr": 0.02,
+      "seed": 0,
+      "optimizer": "torch.optim.Adam (default betas/eps/weight_decay)",
+      "batch": "full observed training matrix, np.nonzero row-major order",
+      "initialization": "item factors then user factors; torch.randn(generator seed=0)*0.1; zero biases",
+      "global_mean": "float32 mean of observed train ratings; held fixed",
+      "loss": "observed MSE + reg * (mean item factor squared norms + mean user factor squared norms + mean item bias squares + mean user bias squares)",
+      "device": "cpu"
+    },
+    "swa": {
+      "start": 5,
+      "basis": "weights",
+      "weights_already_averaged": true
+    },
+    "lambda_dee": 0.5
+  },
+  "native": {
+    "mf_reference": {
+      "metrics": {
+        "test_rmse": 0.8557807803153992,
+        "train_rmse": 0.7701742649078369,
+        "test_mae": 0.6754574179649353,
+        "train_mae": 0.610278844833374,
+        "test_ndcg": 0.9245019955336918,
+        "train_ndcg": 0.9603114970104937,
+        "test_map": 0.860819231342036,
+        "train_map": 0.9015955725684,
+        "dee": 0.07643442811734191
+      },
+      "dee_groups": {
+        "('F', 'male_preferred')": {
+          "positive_rate": 0.7506007971925622,
+          "gap": 0.0030019688685682944
+        },
+        "('F', 'female_preferred')": {
+          "positive_rate": 0.7932284030567408,
+          "gap": 0.04562957473274687
+        },
+        "('M', 'male_preferred')": {
+          "positive_rate": 0.728084252637341,
+          "gap": 0.019514575686652935
+        },
+        "('M', 'female_preferred')": {
+          "positive_rate": 0.7558871371533677,
+          "gap": 0.008288308829373814
+        }
+      }
+    },
+    "dee_mc": {
+      "metrics": {
+        "test_rmse": 0.8195715546607971,
+        "train_rmse": 0.704420804977417,
+        "test_mae": 0.6403414011001587,
+        "train_mae": 0.5531327724456787,
+        "test_ndcg": 0.9292674875414072,
+        "train_ndcg": 0.9670517586684214,
+        "test_map": 0.8724889943713361,
+        "train_map": 0.9191140271891001,
+        "dee": 0.03416741625339759
+      },
+      "dee_groups": {
+        "('F', 'male_preferred')": {
+          "positive_rate": 0.6252667875645294,
+          "gap": 0.008357511976988752
+        },
+        "('F', 'female_preferred')": {
+          "positive_rate": 0.653970059368446,
+          "gap": 0.02034575982692788
+        },
+        "('M', 'male_preferred')": {
+          "positive_rate": 0.6345141860881507,
+          "gap": 0.0008898865466325789
+        },
+        "('M', 'female_preferred')": {
+          "positive_rate": 0.6290500416386697,
+          "gap": 0.004574257902848378
+        }
+      }
+    }
+  },
+  "maf": {
+    "mf_reference": {
+      "true_negative_rate": 0.5644762845849802,
+      "true_positive_rate": 0.9070716228467816,
+      "false_positive_rate": 0.4355237154150198,
+      "false_negative_rate": 0.0929283771532185,
+      "precision": 0.9151281742688651,
+      "false_discovery_rate": 0.08487182573113491,
+      "false_omission_rate": 0.46012994683992914,
+      "accuracy": 0.8516096780643871,
+      "Balanced accuracy": 0.735773953715881,
+      "error_rate": 0.14839032193561286,
+      "average_odds_difference": 0.048906585476160364,
+      "average_abs_odds_difference": 0.048906585476160364,
+      "selection_rate": 0.8307338532293541,
+      "disparate_impact": 1.0425442646822036,
+      "statistical_parity_difference": 0.03497484897349501,
+      "generalized_entropy_index": 0.07527467352169219,
+      "theil_index": 0.10587436230026954,
+      "equal_opportunity_difference": 0.01915569946065898
+    },
+    "dee_mc": {
+      "true_negative_rate": 0.6500741106719368,
+      "true_positive_rate": 0.8838097055876318,
+      "false_positive_rate": 0.34992588932806323,
+      "false_negative_rate": 0.11619029441236818,
+      "precision": 0.9289565413646964,
+      "false_discovery_rate": 0.07104345863530356,
+      "false_omission_rate": 0.4806079147340373,
+      "accuracy": 0.8459708058388322,
+      "Balanced accuracy": 0.7669419081297844,
+      "error_rate": 0.15402919416116778,
+      "average_odds_difference": 0.03975282310696274,
+      "average_abs_odds_difference": 0.03975282310696274,
+      "selection_rate": 0.797380523895221,
+      "disparate_impact": 1.0374922499371775,
+      "statistical_parity_difference": 0.02962084978298296,
+      "generalized_entropy_index": 0.0827922602791169,
+      "theil_index": 0.12345093101674953,
+      "equal_opportunity_difference": 0.014231713491406617
+    }
+  },
+  "native_criteria": {
+    "test_rmse_lt": 0.82,
+    "dee_lt": 0.05
+  },
+  "native_criteria_met": true,
+  "evaluation": {
+    "train_ratings": 900189,
+    "test_ratings": 100020,
+    "users": 6040,
+    "movies": 3706,
+    "maf_population": "Observed held-out ratings only; same rows for both models",
+    "maf_label_threshold": 3.0,
+    "native_dee_population": "All users x sensitive-genre movies, including unobserved entries",
+    "native_dee_threshold": 3.0,
+    "protected_encoding": {
+      "M": 1,
+      "F": 0
+    },
+    "rating_features_used_by_maf": false,
+    "undefined_maf_metrics": {
+      "mf_reference": [],
+      "dee_mc": []
+    }
+  },
+  "checks": {
+    "original_file_hashes_verified": 27,
+    "checkpoint_loads": [
+      {
+        "path": "results_torch/FINAL_fairness_N2/models/model_001.pt",
+        "sha256": "c895fc389f6e32648fc3bc36fd52b1be0742b8f8223ec9ed83cb2865a3f03f2e",
+        "strict_load": true,
+        "missing_keys": [],
+        "unexpected_keys": [],
+        "state_tensors": 14,
+        "all_weights_finite": true
+      },
+      {
+        "path": "results_torch/FINAL_fairness_N2/models/model_002.pt",
+        "sha256": "5643212115feb779a602a57470a32ed828ccd6abf5f063a90357dde058a54a24",
+        "strict_load": true,
+        "missing_keys": [],
+        "unexpected_keys": [],
+        "state_tensors": 14,
+        "all_weights_finite": true
+      }
+    ],
+    "original_split_sha256_verified": true,
+    "training_calls": 0,
+    "core_source_sha256": "e680d89162738f538c8b0602a3765619582e13aa13aebc2075b1c28f25b62824"
+  },
+  "mf_origin": "regenerated_from_unmodified_original_train_mf_prediction_cpu_not_recovered",
+  "environment": {
+    "python": "3.12.13",
+    "platform": "macOS-26.6.2-arm64-arm-64bit",
+    "device": "cpu",
+    "threads": 8,
+    "packages": {
+      "torch": "2.5.1",
+      "numpy": "1.26.3",
+      "pandas": "2.2.3",
+      "scipy": "1.14.1",
+      "scikit-learn": "1.5.2",
+      "aif360": "0.6.1"
+    }
+  },
+  "elapsed_seconds": 7.1385200409999925
+}

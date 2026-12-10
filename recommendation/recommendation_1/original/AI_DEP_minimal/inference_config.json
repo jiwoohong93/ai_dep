@@ -1,0 +1,40 @@
+{
+  "dataset": "ML-1M",
+  "data_dir": "data/MovieLens_1M",
+  "original_config": "results_torch/FINAL_fairness_N2/config.json",
+  "glocal_checkpoints": [
+    "results_torch/FINAL_fairness_N2/models/model_001.pt",
+    "results_torch/FINAL_fairness_N2/models/model_002.pt"
+  ],
+  "mf_checkpoint": "results_torch/FINAL_fairness_N2/models/mf_model.pt",
+  "split_artifact": "data/split_indices.npz",
+  "split_manifest": "data/split_manifest.json",
+  "split_seed": 1234,
+  "test_fraction": 0.1,
+  "index_order": "ascending original user ID and ascending original movie ID; matrix rows=movies, columns=users",
+  "ensemble_dtype": "float64 average then float32, matching original",
+  "blend_dtype": "float64 weighted sum then float32, matching original",
+  "blend_weight": 0.15,
+  "clip_min": 1.0,
+  "clip_max": 5.0,
+  "dee_threshold": 3.0,
+  "mf_training": {
+    "k": 32,
+    "reg": 0.08,
+    "epochs": 50,
+    "lr": 0.02,
+    "seed": 0,
+    "optimizer": "torch.optim.Adam (default betas/eps/weight_decay)",
+    "batch": "full observed training matrix, np.nonzero row-major order",
+    "initialization": "item factors then user factors; torch.randn(generator seed=0)*0.1; zero biases",
+    "global_mean": "float32 mean of observed train ratings; held fixed",
+    "loss": "observed MSE + reg * (mean item factor squared norms + mean user factor squared norms + mean item bias squares + mean user bias squares)",
+    "device": "cpu"
+  },
+  "swa": {
+    "start": 5,
+    "basis": "weights",
+    "weights_already_averaged": true
+  },
+  "lambda_dee": 0.5
+}

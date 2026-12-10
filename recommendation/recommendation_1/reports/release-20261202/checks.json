@@ -1,0 +1,15 @@
+{
+  "date": "2026-12-02",
+  "full_maf_evaluation_passed": true,
+  "native_and_maf_metrics_equal_to_20261028_reference": true,
+  "unit_tests_passed": 24,
+  "source_manifest_files_verified": 15,
+  "official_data_download_verified": true,
+  "weights_restored_from_local_original_and_hash_verified": true,
+  "model_retrained": false,
+  "public_release_url": "https://github.com/thdwpfl/dee-mc/releases/tag/v1.0.0",
+  "public_release_commit": "65e49b61c121685b9c41acb954811eea2a4eadaf",
+  "fresh_public_clone_data_and_weight_download_verified": true,
+  "fresh_public_clone_full_evaluation_passed": true,
+  "fresh_public_clone_native_and_maf_metrics_equal_to_reference": true
+}

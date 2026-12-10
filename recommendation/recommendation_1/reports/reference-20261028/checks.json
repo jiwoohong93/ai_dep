@@ -1,0 +1,12 @@
+{
+  "date": "2026-10-28",
+  "full_original_evaluation_passed": true,
+  "full_maf_evaluation_passed": true,
+  "native_metrics_exactly_equal_to_original_on_same_environment": true,
+  "maximum_native_metric_difference": 0.0,
+  "unit_tests_passed": 19,
+  "maf_metrics_per_model": 18,
+  "held_out_ratings": 100020,
+  "raw_data_official_archive_sha256": "a6898adb50b9ca05aa231689da44c217cb524e7ebd39d264c56e2832f2c54e20",
+  "official_download_matches_all_three_original_data_hashes": true
+}

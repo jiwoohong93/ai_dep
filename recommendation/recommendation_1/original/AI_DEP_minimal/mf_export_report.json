@@ -1,0 +1,34 @@
+{
+  "created_utc": "2026-10-26T07:02:24.768042+00:00",
+  "origin": "regenerated_from_unmodified_original_train_mf_prediction_cpu_not_recovered",
+  "training_calls": 1,
+  "glocal_training_calls": 0,
+  "device": "cpu",
+  "training_config": {
+    "k": 32,
+    "reg": 0.08,
+    "epochs": 50,
+    "lr": 0.02,
+    "seed": 0,
+    "optimizer": "torch.optim.Adam (default betas/eps/weight_decay)",
+    "batch": "full observed training matrix, np.nonzero row-major order",
+    "initialization": "item factors then user factors; torch.randn(generator seed=0)*0.1; zero biases",
+    "global_mean": "float32 mean of observed train ratings; held fixed",
+    "loss": "observed MSE + reg * (mean item factor squared norms + mean user factor squared norms + mean item bias squares + mean user bias squares)",
+    "device": "cpu"
+  },
+  "original_function_source_sha256": "f66bb680d8b9650cd9be899c3e8a185f7e4c32c74efc3fbf600d7c7b58046b6b",
+  "original_code_sha256": "e680d89162738f538c8b0602a3765619582e13aa13aebc2075b1c28f25b62824",
+  "checkpoint_sha256": "ddc348b6adc2050ca2668dadfd1bf02d100bf266f4c37d360fc62223a930fd29",
+  "reload_prediction_bitwise_equal": true,
+  "reload_prediction_max_abs_error": 0.0,
+  "all_weights_and_predictions_finite": true,
+  "environment": {
+    "python": "3.10.16 (main, Dec 11 2024, 16:24:50) [GCC 11.2.0]",
+    "torch": "2.5.1+cu124",
+    "numpy": "1.26.3",
+    "platform": "Linux-5.15.0-124-generic-x86_64-with-glibc2.35",
+    "threads": 8
+  },
+  "historical_training_device": "cuda:0 (original config); no GPU exposed in current connection; new MF uses CPU RNG"
+}

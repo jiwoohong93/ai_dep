@@ -1,0 +1,88 @@
+{
+  "evaluated_utc": "2026-10-28T08:29:31.293746+00:00",
+  "metrics": {
+    "test_rmse": 0.8195715546607971,
+    "train_rmse": 0.704420804977417,
+    "test_mae": 0.6403414011001587,
+    "train_mae": 0.5531327724456787,
+    "test_ndcg": 0.9292674875414072,
+    "train_ndcg": 0.9670517586684214,
+    "test_map": 0.8724889943713361,
+    "train_map": 0.9191140271891001,
+    "dee": 0.03416741625339759
+  },
+  "success": true,
+  "criteria": {
+    "test_rmse_strictly_less_than": 0.82,
+    "dee_strictly_less_than": 0.05
+  },
+  "checks": {
+    "checkpoint_loads": [
+      {
+        "path": "results_torch/FINAL_fairness_N2/models/model_001.pt",
+        "sha256": "c895fc389f6e32648fc3bc36fd52b1be0742b8f8223ec9ed83cb2865a3f03f2e",
+        "strict_load": true,
+        "missing_keys": [],
+        "unexpected_keys": [],
+        "state_tensors": 14,
+        "all_weights_finite": true
+      },
+      {
+        "path": "results_torch/FINAL_fairness_N2/models/model_002.pt",
+        "sha256": "5643212115feb779a602a57470a32ed828ccd6abf5f063a90357dde058a54a24",
+        "strict_load": true,
+        "missing_keys": [],
+        "unexpected_keys": [],
+        "state_tensors": 14,
+        "all_weights_finite": true
+      }
+    ],
+    "all_predictions_finite": true,
+    "mf_loaded_without_training": true,
+    "glocal_training_calls": 0,
+    "mf_training_calls": 0,
+    "saved_split_matches_original_matrix_sha256": true
+  },
+  "mf_origin": "regenerated_from_unmodified_original_train_mf_prediction_cpu_not_recovered",
+  "split": {
+    "seed": 1234,
+    "test_fraction": 0.1,
+    "train_observed": 900189,
+    "test_observed": 100020,
+    "users": 6040,
+    "movies": 3706
+  },
+  "formula": "float32(0.85 * float64(float32((float64(g1)+float64(g2))/2)) + 0.15 * float64(mf))",
+  "clipping": [
+    1.0,
+    5.0
+  ],
+  "dee_threshold": 3.0,
+  "dee_details": {
+    "('F', 'male_preferred')": {
+      "positive_rate": 0.6252667875645294,
+      "gap": 0.008357511976988752
+    },
+    "('F', 'female_preferred')": {
+      "positive_rate": 0.653970059368446,
+      "gap": 0.02034575982692788
+    },
+    "('M', 'male_preferred')": {
+      "positive_rate": 0.6345141860881507,
+      "gap": 0.0008898865466325789
+    },
+    "('M', 'female_preferred')": {
+      "positive_rate": 0.6290500416386697,
+      "gap": 0.004574257902848378
+    }
+  },
+  "environment": {
+    "python": "3.12.13 (main, Apr 14 2026, 14:33:40) [Clang 22.1.3 ]",
+    "torch": "2.5.1",
+    "numpy": "1.26.3",
+    "platform": "macOS-26.6.2-arm64-arm-64bit",
+    "device": "cpu",
+    "threads": 8
+  },
+  "elapsed_seconds": 5.075502500000084
+}

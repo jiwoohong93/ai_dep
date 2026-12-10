@@ -1,0 +1,9 @@
+{
+  "algorithm": "DEE-MC",
+  "source_directory": "original/AI_DEP_minimal",
+  "inference_config": "inference_config.json",
+  "baseline": "mf_reference",
+  "classification_threshold": 3.0,
+  "threads": 8,
+  "criteria": {"test_rmse_lt": 0.82, "dee_lt": 0.05}
+}

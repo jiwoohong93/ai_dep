@@ -1,0 +1,31 @@
+{
+  "url": "https://github.com/thdwpfl/dee-mc/releases/download/maf-checkpoints-20261202/DEE-MC-baseline-lambda0.zip",
+  "bytes": 69169013,
+  "sha256": "bce684141dcdef4cd6d517c6f1e8def22d552ec81a1238315863d0e8543827c8",
+  "files": [
+    {
+      "member": "DEE-MC-baseline-lambda0/config.json",
+      "path": "checkpoints/DEE-MC-baseline-lambda0/config.json",
+      "bytes": 802,
+      "sha256": "ac23fa0aece82a60745ca816dee44586265201627d43f8e876bd7bb409707c33"
+    },
+    {
+      "member": "DEE-MC-baseline-lambda0/models/model_001.pt",
+      "path": "checkpoints/DEE-MC-baseline-lambda0/models/model_001.pt",
+      "bytes": 36488272,
+      "sha256": "64e91441596f962fb1c01e6477d645ee1b20930bfecb3d7949cf213d4bd92393"
+    },
+    {
+      "member": "DEE-MC-baseline-lambda0/models/model_002.pt",
+      "path": "checkpoints/DEE-MC-baseline-lambda0/models/model_002.pt",
+      "bytes": 36488272,
+      "sha256": "de7be0ea94b7c1ec942feebb52aaf73367a1f7b178827f769c1dbffdc95f665b"
+    },
+    {
+      "member": "DEE-MC-baseline-lambda0/models/mf_model.pt",
+      "path": "checkpoints/DEE-MC-baseline-lambda0/models/mf_model.pt",
+      "bytes": 1328594,
+      "sha256": "ddc348b6adc2050ca2668dadfd1bf02d100bf266f4c37d360fc62223a930fd29"
+    }
+  ]
+}

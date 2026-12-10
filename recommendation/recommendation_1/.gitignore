@@ -1,1 +1,16 @@
-__pycache__
+.DS_Store
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+build/
+dist/
+*.pt
+*.pth
+*.zip
+original/AI_DEP_minimal/data/MovieLens_1M/
+reports/*
+!reports/reference-20261028/
+!reports/release-20261202/
+!reports/integration-20261210/
+checkpoints/

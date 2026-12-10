@@ -1,0 +1,106 @@
+{
+  "source_package": "AI_DEP_minimal",
+  "derived_from": "DEE-MC-MAF submission, 2026-10-28",
+  "distribution_date": "2026-12-02",
+  "source_files_preserved": [
+    {
+      "path": "GLocal_K_torch.py",
+      "bytes": 59741,
+      "sha256": "e680d89162738f538c8b0602a3765619582e13aa13aebc2075b1c28f25b62824"
+    },
+    {
+      "path": "runtime.py",
+      "bytes": 6644,
+      "sha256": "75b5d4a2ff7e3fedb2f8e7408a739efee0e8d279f634ab5e13761fb2f5a0271f"
+    },
+    {
+      "path": "evaluate.py",
+      "bytes": 6427,
+      "sha256": "ddf01051a723009060c921385628ff4e3e03799ca8f7aacae06902f3a9922963"
+    },
+    {
+      "path": "inference_config.json",
+      "bytes": 1543,
+      "sha256": "ca6950fd085dd0b48fcff430ed3489d6a30a8719b05906cad1c3d978efb69753"
+    },
+    {
+      "path": "requirements.txt",
+      "bytes": 27,
+      "sha256": "38266fb252ffc5d80fd8da367e07cca892d87e17efc1a99f28c9b2497abf2f41"
+    },
+    {
+      "path": "mf_export_report.json",
+      "bytes": 1584,
+      "sha256": "c0da73a93e3038fd1af152b05040d0520f034f8ed80847dd79f5621621df6d5d"
+    },
+    {
+      "path": "data/split_indices.npz",
+      "bytes": 329909,
+      "sha256": "d1e2a6048c115209da982d5b8f66438de3af22fc4b19e150e3e0fb5d7256a078"
+    },
+    {
+      "path": "data/split_manifest.json",
+      "bytes": 1092,
+      "sha256": "853c27f5a5486aeb73b1cea38e8ba862b638d93a03a6a59022ab58fc92b16374"
+    },
+    {
+      "path": "results_torch/FINAL_fairness_N2/config.json",
+      "bytes": 795,
+      "sha256": "9fddcd2bb5e46fce434f696bf4944a72b21923332d0fd7ed3c7468a722cf8b5a"
+    },
+    {
+      "path": "results_torch/FINAL_fairness_N2/models/model_001.pt",
+      "bytes": 36488208,
+      "sha256": "c895fc389f6e32648fc3bc36fd52b1be0742b8f8223ec9ed83cb2865a3f03f2e"
+    },
+    {
+      "path": "results_torch/FINAL_fairness_N2/models/model_002.pt",
+      "bytes": 36488208,
+      "sha256": "5643212115feb779a602a57470a32ed828ccd6abf5f063a90357dde058a54a24"
+    },
+    {
+      "path": "results_torch/FINAL_fairness_N2/models/mf_model.pt",
+      "bytes": 1328594,
+      "sha256": "ddc348b6adc2050ca2668dadfd1bf02d100bf266f4c37d360fc62223a930fd29"
+    },
+    {
+      "path": "data/MovieLens_1M/movies.dat",
+      "bytes": 171308,
+      "sha256": "0140fc2356357c1a851d0f52e893a1e4d3696df632c4141cea8d5bc3d621f0b9"
+    },
+    {
+      "path": "data/MovieLens_1M/users.dat",
+      "bytes": 134368,
+      "sha256": "1dc3a95300cb19f7c10e027daf29b8cdf1d908dab65b5edfb45950aa389a10a3"
+    },
+    {
+      "path": "data/MovieLens_1M/movielens_1m_dataset.dat",
+      "bytes": 24594131,
+      "sha256": "506d64ca44484487c11dc2d9a28de5c54948213e6b96285e298afe28d6ea4e0f"
+    }
+  ],
+  "core_source": {
+    "original": "original/AI_DEP_minimal/GLocal_K_torch.py",
+    "adapter_copy": "src/dee_mc/_glocal.py",
+    "sha256": "e680d89162738f538c8b0602a3765619582e13aa13aebc2075b1c28f25b62824"
+  },
+  "changes": [
+    "Source-only GitHub distribution; model weights provided in GitHub Releases and raw MovieLens data downloaded from GroupLens.",
+    "Historical transfer logs and machine-specific documentation are omitted. SHA256SUMS covers the retained source, split, configurations, and all six external files.",
+    "Download and integrity helpers and documentation added; no change to model, weights, split, or metric definitions."
+  ],
+  "model_retraining_performed": false,
+  "mf_origin": "Regenerated using original train_mf_prediction; see original/AI_DEP_minimal/mf_export_report.json.",
+  "integrated_repository_update": {
+    "date": "2026-12-10",
+    "repository": "jiwoohong93/ai_dep",
+    "path": "recommendation/recommendation_1",
+    "fair_model_retrained": false,
+    "lambda0_model": "Newly trained 2026-12-02; externally released at maf-checkpoints-20261202",
+    "changes": [
+      "README commands target integrated repository and model folder.",
+      "Added verified lambda-zero checkpoint download and evaluation comparison.",
+      "Original core, fair checkpoints, fixed split and MAF metric contract are unchanged."
+    ]
+  }
+}

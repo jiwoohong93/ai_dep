@@ -1,0 +1,17 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "dee-mc-maf"
+version = "1.0.0"
+description = "DEE-regularized GLocal-K matrix completion for MAF"
+requires-python = ">=3.10,<3.13"
+dependencies = [
+  "torch==2.5.1", "numpy==1.26.3", "pandas==2.2.3",
+  "scipy==1.14.1", "scikit-learn==1.5.2", "aif360==0.6.1"
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+include = ["dee_mc*"]

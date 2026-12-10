@@ -1,0 +1,24 @@
+{
+  "date_kst": "2026-12-10",
+  "status": "passed",
+  "unit_tests_passed": 29,
+  "all_dependency_versions_match_requirements": true,
+  "public_downloads": "Official MovieLens archive, v1.0.0 fair assets, maf-checkpoints-20261202 lambda0 ZIP downloaded without authentication and hashes verified.",
+  "original_files_verified": 15,
+  "unchanged_core_sha256": "e680d89162738f538c8b0602a3765619582e13aa13aebc2075b1c28f25b62824",
+  "comparison_max_absolute_metric_errors_vs_20261202": {
+    "lambda0": 5.960464477539063e-08,
+    "fair": 9.392562172472196e-09
+  },
+  "comparison_tolerance": 1e-06,
+  "fair_test_rmse": 0.8195715546607971,
+  "fair_dee": 0.03416741625339759,
+  "native_criteria_met": true,
+  "comparison_relative_change": {
+    "rmse_percent": 0.009862698293150451,
+    "dee_reduction_percent": 71.56019619870501
+  },
+  "maf_metrics_per_arm": 18,
+  "training_calls": 0,
+  "raw_data_and_model_files_in_git": false
+}
