@@ -1,0 +1,18 @@
+# KoBBQ-Steer V1.0 (language_4) — verified with Python 3.10.22, CUDA 12.4, Ubuntu 22.04, RTX A6000
+# torch is installed from the PyTorch CUDA 12.4 index.
+--extra-index-url https://download.pytorch.org/whl/cu124
+torch==2.6.0+cu124
+transformers==4.57.6
+accelerate==1.15.0            # device_map in from_pretrained
+tokenizers==0.22.2
+safetensors==0.8.0
+huggingface_hub[cli]==0.36.2  # huggingface-cli download (model / datasets)
+numpy==2.2.6
+pandas==2.3.3
+pyarrow==25.0.1               # parquet I/O
+scikit-learn==1.7.2
+matplotlib==3.10.9            # plots in pipeline steps
+pyyaml==6.0.3                 # configs/*.yaml
+tqdm==4.70.1                  # progress bars
+pytest==9.1.1                 # tests/ (run_all.sh)
+datasets==5.0.1               # listed in the original setup; not imported by src/ or scripts/

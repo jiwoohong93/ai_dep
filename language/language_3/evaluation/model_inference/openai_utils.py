@@ -19,7 +19,7 @@ GPT_MODEL = ['davinci', 'gpt-3.5-turbo', 'gpt-4','gpt-35-turbo-0125-v1','gpt-4o-
 
 from openai import OpenAI ,AzureOpenAI
 
-API_KEY = os.environ.get('API_KEY') # ad423beb5abc4805a9900f3a3af80966
+API_KEY = os.environ.get('API_KEY')
 API_VERSION = os.environ.get('API_VERSION') # 2024-02-01
 AZURE_ENDPOINT = os.environ.get('AZURE_ENDPOINT') # "https://seyoung-4.openai.azure.com/"
 

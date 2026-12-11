@@ -1,0 +1,6 @@
+# KoBBQ One-shot debiasing — offline evaluation (evaluation/1_preprocess.py, 3~6_*.py)
+# Verified with Python 3.10.22. No GPU, no API key.
+numpy==2.2.6
+pandas==2.3.3
+scipy==1.15.3     # 1_preprocess.py
+tqdm==4.70.1      # 3_postprocess_predictions.py, 4_predictions_to_evaluation.py

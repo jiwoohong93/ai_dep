@@ -1,0 +1,4 @@
+# Same settings as default.yaml; only the results folder differs (results_pre/ instead of results/).
+base: ../default.yaml
+paths:
+  results: results_pre

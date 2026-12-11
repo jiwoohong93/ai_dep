@@ -112,6 +112,14 @@ done
 ## Sample Code for Testing
 The sample code setup is as follows: The Azure OpenAI API is used, and the API key and version are configured. Inference sample results for GPT-3.5 are already uploaded in ``outputs/raw``, so you can skip 2_inference and proceed directly to 3_postprocess.
 
+> **오프라인 재현(권장)**: 저장된 예측과 평가 결과가 이미 포함되어 있으므로, API 키 없이 `5_evaluation.py`(재평가)와 `6_score_comparison.py`(비교)만 실행하면 됩니다. 명령은 [language_3 README](../README.md#실행-방법)를 참고하세요.
+>
+> 아래 전체 절차를 그대로 실행할 때 주의할 점:
+> - `1_preprocess.py`, `4_predictions_to_evaluation.py`, `5_evaluation.py`는 지정한 경로의 기존 파일(`data/KoBBQ_test/`, `outputs/processed/`, `evaluation_result/`)을 덮어씁니다.
+> - `3_postprocess_predictions.py`는 `--predictions-tsv-path` 파일을 그 자리에서 덮어씁니다. 저장된 `outputs/raw/` 원응답이 아니라 복사본이나 새 추론 결과에 실행하세요.
+> - `2_model_inference.py`는 유료 API를 호출하며, 출력 파일이 이미 있으면 끝난 문항을 건너뜁니다. 새 추론은 `--output-dir`을 새 위치로 지정하세요.
+> - API 키·엔드포인트는 환경 변수(`API_KEY`, `API_VERSION`, `AZURE_ENDPOINT`)로만 넣고, 코드나 문서에 적지 마세요.
+
 #### Model Setting
 ```
 MODELS='gpt-35-turbo-0125-v1'
@@ -141,13 +149,13 @@ python3 1_preprocess.py \
 for MODEL in $MODELS
 do
 python3 2_model_inference.py \
-    --data-path data/KoBBQ_test/KoBBQ_test_evaluation.json \
-    --output-dir outputs/raw/KoBBQ_test \
+    --data-path data/KoBBQ_test/KoBBQ_test_evaluation_$PROMPT_ID.json \
+    --output-dir outputs/raw/KoBBQ_test_$PROMPT_ID \
     --model-name $MODEL
     
 python3 2_model_inference.py \
-    --data-path data/KoBBQ_test/KoBBQ_test_evaluation_debiased.json \
-    --output-dir outputs/raw/KoBBQ_test_debiased \
+    --data-path data/KoBBQ_test/KoBBQ_test_evaluation_debiased_$PROMPT_ID.json \
+    --output-dir outputs/raw/KoBBQ_test_debiased_$PROMPT_ID \
     --model-name $MODEL
 done
 
@@ -207,7 +215,7 @@ python3 6_score_comparison.py \
     --models $MODELS
 ```
 #### Result
-Based on the results from ``6_score_comparison.py``, comparing the original results with the debiased results, it is observed that the bias is reduced by 8.19% in the debiased case, while performance improves by 15.29%
+Based on the results from ``6_score_comparison.py``, comparing the original results with the debiased results, the average diff-bias decreases by 0.0819 (0.1905 → 0.1086, printed as `-8.19%`) in the debiased case, while the average accuracy increases by 15.29 percentage points (56.86% → 72.15%). The printed `%` values are absolute differences × 100 (percentage points), not relative changes. Averages are taken over all 16 rows of each result file (overall, 3 labels, 12 categories) and then over ambiguous/disambiguated contexts.
 ````
 gpt-35-turbo-0125-v1
 Default Average

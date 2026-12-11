@@ -1,6 +1,7 @@
 """Batched forward passes with letter-logit scoring at the last prompt position."""
 import numpy as np
 import torch
+from tqdm import tqdm
 
 from hooks import Capture
 
@@ -56,8 +57,11 @@ def forward_batch(model, tok, texts, letters_ids, space_ids=None, capture_layers
     return out
 
 
-def score_texts(model, tok, texts, letters, max_tokens=24000, capture_layers=None, progress=None):
-    """Score all texts; returns dict of arrays in the original order (+ acts [L_sel, N, d] if captured)."""
+def score_texts(model, tok, texts, letters, max_tokens=24000, capture_layers=None, progress=None, desc=None):
+    """Score all texts; returns dict of arrays in the original order (+ acts [L_sel, N, d] if captured).
+
+    desc: show a progress bar (prompts done / total) with this label.
+    """
     ids, sids = letter_ids(tok, letters), space_letter_ids(tok, letters)
     lengths = [len(x) for x in tok(texts, add_special_tokens=False).input_ids]
     n = len(texts)
@@ -66,6 +70,7 @@ def score_texts(model, tok, texts, letters, max_tokens=24000, capture_layers=Non
            "n_tokens": np.asarray(lengths)}
     acts = None
     batches = make_batches(lengths, max_tokens)
+    bar = tqdm(total=n, desc=desc, unit="q", dynamic_ncols=True, mininterval=2) if desc else None
     for bi, b in enumerate(batches):
         o = forward_batch(model, tok, [texts[i] for i in b], ids, sids, capture_layers)
         for k in ("letter_logits", "p_letters", "p_space_letters", "top_token"):
@@ -76,6 +81,10 @@ def score_texts(model, tok, texts, letters, max_tokens=24000, capture_layers=Non
             acts[:, torch.as_tensor(b)] = o["acts"]
         if progress:
             progress(bi + 1, len(batches))
+        if bar:
+            bar.update(len(b))
+    if bar:
+        bar.close()
     ll = res["letter_logits"]
     res["pred_idx"] = ll.argmax(-1)
     s = np.sort(ll, -1)

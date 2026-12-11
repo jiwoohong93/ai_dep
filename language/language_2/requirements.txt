@@ -1,0 +1,12 @@
+# K-SafeLang Detector V1.0 (language_2) — verified with Python 3.10.22, CUDA 12.4, Ubuntu 22.04
+# torch is installed from the PyTorch CUDA 12.4 index.
+--extra-index-url https://download.pytorch.org/whl/cu124
+torch==2.6.0+cu124
+transformers==4.57.6      # Trainer, KLUE BERT/RoBERTa
+accelerate==1.15.0        # required by transformers.Trainer
+tokenizers==0.22.2
+safetensors==0.8.0
+scikit-learn==1.7.2       # stratified split (prepare_data.py), metrics (train.py)
+numpy==2.2.6
+# optional: web demo (python language_2/demo.py --web); not installed in the verified environment
+# gradio==5.49.1

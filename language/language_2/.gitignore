@@ -4,5 +4,5 @@ runs/**/model/
 runs/**/tmp/
 __pycache__/
 *.pyc
-# 시험기관 시험(규격서 6.2) 결과
+
 runs/kgct_test/

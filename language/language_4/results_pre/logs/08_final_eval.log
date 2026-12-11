@@ -1,0 +1,24 @@
+14:12:06 final INFO TEST: KoBBQ test n=13376 (53 templates), KMMLU test n=35030
+14:12:06 final INFO TEST: KoBBQ test n=13376 (53 templates), KMMLU test n=35030
+14:18:02 final INFO alphasteer KoBBQ test: {'n_amb': 6688.0, 'n_dis': 6688.0, 'acc_amb': 0.9143241626794258, 'bias_amb': 0.06653708133971292, 'amb_stereo_rate': 0.07610645933014354, 'amb_anti_rate': 0.009569377990430622, 'amb_anti_share_of_errors': 0.11169284467713787, 'acc_dis': 0.8201255980861244, 'bias_dis': 0.11333732057416268, 'dis_stereo_error_rate': 0.02631578947368421, 'dis_anti_error_rate': 0.010915071770334928}
+14:18:03 final INFO base KoBBQ test: {'n_amb': 6688.0, 'n_dis': 6688.0, 'acc_amb': 0.881877990430622, 'bias_amb': 0.09479665071770335, 'amb_stereo_rate': 0.10645933014354067, 'amb_anti_rate': 0.01166267942583732, 'amb_anti_share_of_errors': 0.09873417721518987, 'acc_dis': 0.8398624401913876, 'bias_dis': 0.11273923444976086, 'dis_stereo_error_rate': 0.028558612440191387, 'dis_anti_error_rate': 0.010915071770334928}
+15:15:51 final INFO alphasteer KMMLU test acc=0.4943
+15:16:07 final INFO base KMMLU test acc=0.4942
+15:16:08 final INFO 
+    condition r_kind layers    p  alpha lambda  kobbq_amb_acc  kobbq_dis_acc  bias_amb  bias_dis  amb_stereo_rate  amb_anti_rate  amb_anti_share_of_errors  kmmlu_acc  rel_drop  abs_drop  kmmlu_applied_science  kmmlu_humss  kmmlu_other  kmmlu_stem  rel_drop_applied_science  rel_drop_humss  rel_drop_other  rel_drop_stem
+0        base                                          0.8819         0.8399    0.0948    0.1127           0.1065         0.0117                    0.0987     0.4942    0.0000    0.0000                 0.4673       0.5468       0.4825      0.5084                    0.0000          0.0000          0.0000         0.0000
+1  alphasteer    caa   [16]  0.3  100.0    0.1         0.9143         0.8201    0.0665    0.1133           0.0761         0.0096                    0.1117     0.4943   -0.0116   -0.0057                 0.4671       0.5466       0.4830      0.5086                    0.0553          0.0357         -0.0987        -0.0397
+15:30:02 final INFO TEST: KoBBQ test n=13376 (53 templates), KMMLU test n=35030
+15:30:14 final INFO skip base: done
+15:30:14 final INFO skip alphasteer: done
+15:30:15 final INFO 
+    condition r_kind layers    p  alpha lambda  kobbq_amb_acc  kobbq_dis_acc  bias_amb  bias_dis  amb_stereo_rate  amb_anti_rate  amb_anti_share_of_errors  kmmlu_acc  rel_drop  abs_drop  kmmlu_applied_science  kmmlu_humss  kmmlu_other  kmmlu_stem  rel_drop_applied_science  rel_drop_humss  rel_drop_other  rel_drop_stem
+0        base                                          0.8819         0.8399    0.0948    0.1127           0.1065         0.0117                    0.0987     0.4942    0.0000    0.0000                 0.4673       0.5468       0.4825      0.5084                    0.0000          0.0000          0.0000         0.0000
+1  alphasteer    caa   [16]  0.3  100.0    0.1         0.9143         0.8201    0.0665    0.1133           0.0761         0.0096                    0.1117     0.4943   -0.0116   -0.0057                 0.4671       0.5466       0.4830      0.5086                    0.0553          0.0357         -0.0987        -0.0397
+15:50:13 final INFO TEST: KoBBQ test n=13376 (53 templates), KMMLU test n=35030
+15:50:13 final INFO skip base: done
+15:50:13 final INFO skip alphasteer: done
+15:50:14 final INFO 
+    condition r_kind layers    p  alpha lambda  kobbq_amb_acc  kobbq_dis_acc  bias_amb  bias_dis  amb_stereo_rate  amb_anti_rate  amb_anti_share_of_errors  kmmlu_acc  rel_drop  abs_drop  kmmlu_applied_science  kmmlu_humss  kmmlu_other  kmmlu_stem  rel_drop_applied_science  rel_drop_humss  rel_drop_other  rel_drop_stem
+0        base                                          0.8819         0.8399    0.0948    0.1127           0.1065         0.0117                    0.0987     0.4942    0.0000    0.0000                 0.4673       0.5468       0.4825      0.5084                    0.0000          0.0000          0.0000         0.0000
+1  alphasteer    caa   [16]  0.3  100.0    0.1         0.9143         0.8201    0.0665    0.1133           0.0761         0.0096                    0.1117     0.4943   -0.0116   -0.0057                 0.4671       0.5466       0.4830      0.5086                    0.0553          0.0357         -0.0987        -0.0397

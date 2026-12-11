@@ -1,0 +1,12 @@
+# (Optional) new model inference with evaluation/2_model_inference.py — paid API calls.
+# Install on top of requirements.txt. Not installed or re-verified in the current environment.
+#
+# model_inference/openai_utils.py uses `from openai import AzureOpenAI`, which requires openai >= 1.0
+# (the original evaluation/requirements.txt pins openai==0.27.8, which does not provide AzureOpenAI).
+# 2_model_inference.py imports all model_inference/*_utils.py modules, so every package below is needed
+# even when only GPT-3.5 (Azure) is used.
+openai>=1.0
+anthropic          # model_inference/claude_utils.py (import only, unless Claude models are used)
+requests
+torch              # 2_model_inference.py, KoAlpaca (GPU) — CPU build is enough for API-only use
+transformers       # model_inference/koalpaca_utils.py

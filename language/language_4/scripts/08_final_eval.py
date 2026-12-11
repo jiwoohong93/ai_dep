@@ -48,7 +48,7 @@ kb_test = kb[kb.split == "test"].reset_index(drop=True)
 km_test = load_split(P["raw"], "test")
 shots = shots_by_subject(pd.read_parquet(proc / "kmmlu_dev.parquet"), cfg["kmmlu"]["n_shot"])
 log.info(f"TEST: KoBBQ test n={len(kb_test)} ({kb_test.template_id.nunique()} templates), KMMLU test n={len(km_test)}")
-model, tok = load_model(cfg)
+model = tok = None  # loaded only when a condition still needs inference
 
 for name in args.conditions.split(","):
     if name not in ("base", "prompt") and not conds.get(name):
@@ -58,13 +58,15 @@ for name in args.conditions.split(","):
     if f_kb.exists() and f_km.exists():
         log.info(f"skip {name}: done")
         continue
+    if model is None:
+        model, tok = load_model(cfg)
     c = conds[name] or {}
     cond = "alphasteer" if name.startswith("alphasteer") else name
     spec = build_spec(cond, S, c.get("layers", []), c.get("r_kind", ""), c.get("p", 0), c.get("alpha", 0), args.hb_tag)
     lam = c.get("lam", 0.0)
     texts = [kobbq_prompt(tok, r, cfg, "prompt" if cond == "prompt" else "base") for r in kb_test.to_dict("records")]
     with Steerer(model, spec, lam, cfg["alphasteer"]["mode"]):
-        r = score_texts(model, tok, texts, "ABC", cfg["extract"]["max_tokens_per_batch"])
+        r = score_texts(model, tok, texts, "ABC", cfg["extract"]["max_tokens_per_batch"], desc=f"{name} KoBBQ")
     kbp = kb_test.copy()
     kbp["pred_idx"], kbp["margin"] = r["pred_idx"], r["margin"]
     kbp["letter_logits"] = list(r["letter_logits"])
@@ -72,11 +74,15 @@ for name in args.conditions.split(","):
     log.info(f"{name} KoBBQ test: {metrics(kbp)}")
     with Steerer(model, spec, lam, cfg["alphasteer"]["mode"]):
         kmp = run_kmmlu(model, tok, km_test, shots, cfg, "prompt" if cond == "prompt" else "base",
-                        cfg["extract"]["max_tokens_per_batch"])
+                        cfg["extract"]["max_tokens_per_batch"], desc=f"{name} KMMLU")
     kmp.to_parquet(f_km)
     log.info(f"{name} KMMLU test acc={(kmp.pred_idx == kmp.answer - 1).mean():.4f}")
 
 # ---- final table
+# relative drops are against base: with base still running (parallel launch), leave the table to a later run
+if not ((T / "kobbq_base.parquet").exists() and (T / "kmmlu_base.parquet").exists()):
+    log.info("base results not found yet: skipping the results table (run again with --conditions base,alphasteer)")
+    sys.exit(0)
 rows, cats = [], []
 km_base = None
 for name in ["base", "prompt", "caa", "alphasteer", "alphasteer_alt"]:

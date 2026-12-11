@@ -71,7 +71,7 @@ def drop(acc_base, acc_steer):
 
 
 def run_kmmlu(model, tok, df, shots, cfg, condition="base", max_tokens=24000, capture_layers=None,
-              use_prefix_cache=False):
+              use_prefix_cache=False, desc=None):
     """Letter-logit predictions for a KMMLU frame. If capture_layers is given, returns (frame, acts [L_sel, n, d]).
 
     Default: full k-shot prompts. The prefix-cache path is NOT valid with official AlphaSteer steering (the
@@ -83,7 +83,7 @@ def run_kmmlu(model, tok, df, shots, cfg, condition="base", max_tokens=24000, ca
     out = df.copy()
     if not use_prefix_cache:
         texts = [kmmlu_prompt(tok, r, shots[r["subject"]], cfg, condition) for r in df.to_dict("records")]
-        r = score_texts(model, tok, texts, "ABCD", max_tokens, capture_layers=capture_layers)
+        r = score_texts(model, tok, texts, "ABCD", max_tokens, capture_layers=capture_layers, desc=desc)
         for k in ("pred_idx", "margin", "p_letters"):
             out[k] = r[k]
         out["letter_logits"] = list(r["letter_logits"])
