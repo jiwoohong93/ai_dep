@@ -80,7 +80,7 @@ Input
 
 양성 클래스(`labels = 1`)에 속하는 데이터 중 성별 그룹별 예측 확률을 이용합니다. 모델이 출력한 양성 클래스 확률을 `p`라고 할 때, 코드에서 사용하는 SLIDE 함수는 다음과 같습니다.
 
-$$v_{\gamma,\tau}(p) = \frac{\operatorname{ReLU}(p-\gamma)-\operatorname{ReLU}(p-\gamma-\tau)}{\tau}, \qquad \gamma=0.7,\quad \tau=0.1.$$
+$$v_{\gamma,\tau}(p) = \frac{\text{ReLU}(p-\gamma)-\text{ReLU}(p-\gamma-\tau)}{\tau}, \qquad \gamma=0.7,\quad \tau=0.1.$$
 
 성별 그룹을 `s = 0`, `s = 1`로 나타내면 공정성 손실은 다음과 같습니다.
 
