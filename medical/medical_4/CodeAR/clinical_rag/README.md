@@ -9,6 +9,9 @@
 
 연구용 프로토타입이며 진료용이 아닙니다.
 
+> **공개 범위**: 이 저장소에는 소스 코드만 있습니다. MIMIC-III 원본, 합성 데이터, 모델 가중치는 포함하지 않습니다.
+> MIMIC-III는 PhysioNet의 승인 절차를 거쳐야 이용할 수 있습니다. 준비 방법은 [데이터](#데이터) 절을 따릅니다.
+
 ## 결과 요약
 
 | 항목 | 단위 | 목표 | 적용 전 (Zero-shot LLM) | 적용 후 (합성 RAG + LoRA) |
@@ -41,11 +44,28 @@
 
 ## 데이터
 
+### 이용 승인 (PhysioNet)
+
+MIMIC-III는 공개 다운로드가 되지 않는 데이터입니다. 아래 절차를 마친 연구자만 받을 수 있습니다.
+
+1. [PhysioNet](https://physionet.org/) 계정을 만들고 credentialed user 신청을 합니다.
+2. PhysioNet이 요구하는 연구 윤리 교육(CITI "Data or Specimens Only Research")을 이수하고 수료증을 제출합니다.
+3. [MIMIC-III Clinical Database v1.4](https://physionet.org/content/mimiciii/1.4/) 페이지에서 데이터 이용 약관(DUA)에 서명합니다.
+
+MIMIC-III와 그 파생 데이터는 약관상 재배포할 수 없습니다. 그래서 원본, 합성 데이터, 학습된 모델 가중치는 이 저장소에 없으며, 승인을 받은 뒤 아래 순서로 직접 만듭니다.
+
+### 준비 순서
+
+1. 승인 후 MIMIC-III v1.4를 내려받습니다.
+2. [MIMIC-Extract](https://github.com/MLforHealth/MIMIC_Extract)를 기본 설정으로 실행해 `all_hourly_data.h5`를 만들고 `Dataset/`에 둡니다.
+3. [상위 폴더의 README](../README.md)대로 CodeAR를 학습하고 합성 데이터를 생성합니다 (`train_vqvae_step1.py` → `encoding_dataset.py` → `train_vqvae_step2.py` → `Data_generation.ipynb`).
+4. `variable_ranges.csv`를 받습니다 (아래 [파일 배치](#파일-배치)).
+
 ### 실제 데이터: MIMIC-III (MIMIC-Extract)
 
 | 구분 | 내용 |
 | --- | --- |
-| 원본 | [MIMIC-III](https://physionet.org/content/mimiciii/1.4/). PhysioNet 이용 승인이 필요합니다 |
+| 원본 | [MIMIC-III v1.4](https://physionet.org/content/mimiciii/1.4/) (PhysioNet 승인 필요) |
 | 전처리 | [MIMIC-Extract](https://github.com/MLforHealth/MIMIC_Extract) 기본 설정으로 만든 `all_hourly_data.h5` |
 | 대상 | 재원 30시간 초과 환자 23,944명 |
 | 입력 | 첫 24시간의 변수 22개 (심박수, 혈압, 호흡수, 산소포화도, 체온, GCS, 혈액 검사 등) |
@@ -84,7 +104,6 @@ medical/medical_4/CodeAR
 wget https://raw.githubusercontent.com/MLforHealth/MIMIC_Extract/master/resources/variable_ranges.csv -O Dataset/variable_ranges.csv
 ```
 
-MIMIC-III와 그 파생 데이터(합성 데이터 포함)는 이용 약관에 따라 이 저장소에 포함하지 않습니다.
 
 ---
 
@@ -184,8 +203,8 @@ huggingface-cli download meta-llama/Llama-3.1-8B-Instruct
 
 ### 모델 가중치
 
-학습된 가중치(CodeAR 생성 모델, LoRA adapter)는 이 저장소에 포함하지 않습니다. MIMIC-III 이용 약관에 따른 공개 가능 여부를 확인하고 있습니다.
-아래 [실행 방법](#실행-방법)대로 직접 학습해서 사용합니다. LoRA 학습은 24GB GPU 4장에서 epoch당 약 3시간이 걸립니다.
+학습된 가중치(CodeAR 생성 모델, LoRA adapter)는 이 저장소에 포함하지 않습니다.
+[실행 방법](#실행-방법)대로 직접 학습해서 사용합니다. LoRA 학습은 24GB GPU 4장에서 epoch당 약 3시간이 걸립니다.
 
 ---
 
