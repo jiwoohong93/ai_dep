@@ -1,0 +1,166 @@
+# synthetic_rag (2026-12-10): 데이터가 적은 병원 시나리오. 근거 요약 prompt(근거 요약 + 대표 k_show 사례 + FAIR)를 그대로 쓰고 검색 대상만 바꾼다.
+# Ours = 합성 19,155 전부, 비교 = 실제 train 무작위 100/300명 corpus, Baseline = ZS. 근거 수 k 는 dev kNN 다수결 AUROC 로,
+# threshold 는 dev BA 최대로 선택. test 는 1회 평가. 실제 corpus 는 seed 1개 (LLM 비용)
+seed: 42
+task: mort_hosp
+window_hours: 24
+min_max_hours: 30
+real_data_path: Dataset/all_hourly_data.h5
+synthetic_data_path: synthetic_dataset/codear
+codear_train_means_path: training_log/vqvae/df_X_means.npy
+variable_ranges_path: Dataset/variable_ranges.csv
+output_dir: outputs/clinical_rag
+split:
+  method: codear
+  seed: 0
+  frac:
+  - 0.8
+  - 0.1
+  - 0.1
+variables:
+- - heart rate
+  - Heart rate
+  - bpm
+  - 0
+- - systolic blood pressure
+  - Systolic BP
+  - mmHg
+  - 0
+- - diastolic blood pressure
+  - Diastolic BP
+  - mmHg
+  - 0
+- - mean blood pressure
+  - Mean BP
+  - mmHg
+  - 0
+- - respiratory rate
+  - Respiratory rate
+  - /min
+  - 0
+- - oxygen saturation
+  - SpO2
+  - '%'
+  - 0
+- - temperature
+  - Temperature
+  - C
+  - 1
+- - glascow coma scale total
+  - GCS total
+  - points
+  - 0
+- - glucose
+  - Glucose
+  - mg/dL
+  - 0
+- - sodium
+  - Sodium
+  - mEq/L
+  - 0
+- - potassium
+  - Potassium
+  - mEq/L
+  - 1
+- - chloride
+  - Chloride
+  - mEq/L
+  - 0
+- - bicarbonate
+  - Bicarbonate
+  - mEq/L
+  - 0
+- - anion gap
+  - Anion gap
+  - mEq/L
+  - 0
+- - blood urea nitrogen
+  - BUN
+  - mg/dL
+  - 0
+- - creatinine
+  - Creatinine
+  - mg/dL
+  - 1
+- - lactate
+  - Lactate
+  - mmol/L
+  - 1
+- - hematocrit
+  - Hematocrit
+  - '%'
+  - 0
+- - hemoglobin
+  - Hemoglobin
+  - g/dL
+  - 1
+- - platelets
+  - Platelets
+  - K/uL
+  - 0
+- - white blood cell count
+  - WBC
+  - K/uL
+  - 1
+- - magnesium
+  - Magnesium
+  - mg/dL
+  - 1
+clip_synthetic: true
+model_id: meta-llama/Llama-3.1-8B-Instruct
+backend: vllm
+temperature: 0
+max_new_tokens: 128
+max_model_len: 8192
+guided_json: true
+guided_backend: lm-format-enforcer
+gpu_memory_utilization: 0.85
+enable_prefix_caching: true
+k: 4
+corpus_size: 1000
+smoke_n: 10
+test_n: null
+audit_n: null
+settings:
+- ZS
+- SYNALL_EV
+optional_settings:
+- REAL
+- SYN
+- RAND
+- SYN_BAL
+- SYN_BLIND
+- SYN_BAL_FAIR
+audit_settings:
+- ZS
+- SYNALL_EV
+race_groups:
+- White
+- Black
+- Hispanic
+- Asian
+bootstrap: 1000
+codear_mmd:
+  value: 0.00353
+  source: CodeAR/training_log/codear tensorboard losses_test/loss_mmd, step 149000
+run_tag: synthetic_rag
+k_show: 2
+decision: dev_threshold
+method_names:
+  ZS: Baseline (ZS + dev threshold)
+  SYNALL_EV: Synthetic RAG, frozen (synthetic 19,155 Evidence-FAIR RAG + dev threshold)
+  REAL100_EV: Real-100 Evidence-FAIR RAG (low-data hospital)
+  REAL300_EV: Real-300 Evidence-FAIR RAG (low-data hospital)
+extra_arms:
+- REAL100_EV
+- REAL300_EV
+lowdata:
+  seed: 7
+  k_candidates:
+  - 10
+  - 20
+  - 50
+  - 100
+  real_n:
+    REAL100_EV: 100
+    REAL300_EV: 300

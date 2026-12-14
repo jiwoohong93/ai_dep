@@ -1,0 +1,191 @@
+# lora_rag (2026-12-12): LLM LoRA 미세조정. 학습 = CodeAR 합성 19,155 만 (동결 합성 RAG 와 같은 SYNALL_EV prompt, leave-one-out kNN k=100,
+# 성별·인종 무작위 배정). 실제 dev 는 epoch·threshold 선택에만, test 는 1회. 아래 lora 블록(선택 규칙·가중치 없음 포함)은 결과 보기 전 고정.
+seed: 42
+task: mort_hosp
+window_hours: 24
+min_max_hours: 30
+real_data_path: Dataset/all_hourly_data.h5
+synthetic_data_path: synthetic_dataset/codear
+codear_train_means_path: training_log/vqvae/df_X_means.npy
+variable_ranges_path: Dataset/variable_ranges.csv
+output_dir: outputs/clinical_rag
+split:
+  method: codear
+  seed: 0
+  frac:
+  - 0.8
+  - 0.1
+  - 0.1
+variables:
+- - heart rate
+  - Heart rate
+  - bpm
+  - 0
+- - systolic blood pressure
+  - Systolic BP
+  - mmHg
+  - 0
+- - diastolic blood pressure
+  - Diastolic BP
+  - mmHg
+  - 0
+- - mean blood pressure
+  - Mean BP
+  - mmHg
+  - 0
+- - respiratory rate
+  - Respiratory rate
+  - /min
+  - 0
+- - oxygen saturation
+  - SpO2
+  - '%'
+  - 0
+- - temperature
+  - Temperature
+  - C
+  - 1
+- - glascow coma scale total
+  - GCS total
+  - points
+  - 0
+- - glucose
+  - Glucose
+  - mg/dL
+  - 0
+- - sodium
+  - Sodium
+  - mEq/L
+  - 0
+- - potassium
+  - Potassium
+  - mEq/L
+  - 1
+- - chloride
+  - Chloride
+  - mEq/L
+  - 0
+- - bicarbonate
+  - Bicarbonate
+  - mEq/L
+  - 0
+- - anion gap
+  - Anion gap
+  - mEq/L
+  - 0
+- - blood urea nitrogen
+  - BUN
+  - mg/dL
+  - 0
+- - creatinine
+  - Creatinine
+  - mg/dL
+  - 1
+- - lactate
+  - Lactate
+  - mmol/L
+  - 1
+- - hematocrit
+  - Hematocrit
+  - '%'
+  - 0
+- - hemoglobin
+  - Hemoglobin
+  - g/dL
+  - 1
+- - platelets
+  - Platelets
+  - K/uL
+  - 0
+- - white blood cell count
+  - WBC
+  - K/uL
+  - 1
+- - magnesium
+  - Magnesium
+  - mg/dL
+  - 1
+clip_synthetic: true
+model_id: meta-llama/Llama-3.1-8B-Instruct
+backend: vllm
+temperature: 0
+max_new_tokens: 128
+max_model_len: 8192
+guided_json: true
+guided_backend: lm-format-enforcer
+gpu_memory_utilization: 0.85
+enable_prefix_caching: true
+k: 4
+corpus_size: 1000
+smoke_n: 10
+test_n: null
+audit_n: null
+settings:
+- ZS
+- LORA_EV
+optional_settings:
+- REAL
+- SYN
+- RAND
+- SYN_BAL
+- SYN_BLIND
+- SYN_BAL_FAIR
+audit_settings:
+- ZS
+- SYNALL_EV
+race_groups:
+- White
+- Black
+- Hispanic
+- Asian
+bootstrap: 1000
+codear_mmd:
+  value: 0.00353
+  source: CodeAR/training_log/codear tensorboard losses_test/loss_mmd, step 149000
+run_tag: lora_rag
+k_show: 2
+decision: dev_threshold
+method_names:
+  ZS: Baseline (ZS, frozen + dev threshold)
+  SYNALL_EV: Synthetic RAG (frozen)
+  LORA_EV: Ours (synthetic RAG + LoRA fine-tuned on synthetic only)
+extra_arms: []
+lowdata:
+  seed: 7
+  k_candidates:
+  - 10
+  - 20
+  - 50
+  - 100
+  real_n:
+    REAL100_EV: 100
+    REAL300_EV: 300
+lora:
+  r: 16
+  alpha: 32
+  dropout: 0.05
+  target_modules:
+  - q_proj
+  - k_proj
+  - v_proj
+  - o_proj
+  - gate_proj
+  - up_proj
+  - down_proj
+  lr: 0.0001
+  warmup_frac: 0.03
+  weight_decay: 0.0
+  epochs: 4
+  per_device_batch: 1
+  effective_batch: 32
+  n_gpu: 4
+  class_weight: null
+  val_frac: 0.05
+  seed: 43
+  demo_seed: 43
+  sexes:
+  - Male
+  - Female
+  select_rule: epoch = dev AUROC max (tie -> earlier epoch); test once iff dev AUROC
+    > same-model frozen SYNALL_EV dev AUROC
+  sanity_n: 64

@@ -1,0 +1,74 @@
+# Year-5 synthetic-case RAG experiment config.
+# 경로는 2026-12-07 서버 조사로 확인한 실제 값. 결과/캐시는 실제 환자 파생 정보를 포함하므로 외부 공유 금지.
+seed: 42
+task: mort_hosp
+window_hours: 24
+min_max_hours: 30            # CodeAR 코호트 조건 (max_hours > WINDOW 24 + GAP 6)
+
+real_data_path: Dataset/all_hourly_data.h5
+synthetic_data_path: synthetic_dataset/codear
+codear_train_means_path: training_log/vqvae/df_X_means.npy
+variable_ranges_path: Dataset/variable_ranges.csv
+output_dir: outputs/clinical_rag
+
+# CodeAR 학습 분할을 그대로 재현 (np.random.seed(0) + permutation, 80/10/10)
+split:
+  method: codear
+  seed: 0
+  frac: [0.8, 0.1, 0.1]
+
+# 공통 변수 (MIMIC-Extract LEVEL2 이름, 원 단위). 24h 내 관측률 >=90% 핵심 변수 20개 + lactate, GCS.
+variables:
+  - [heart rate, Heart rate, bpm, 0]
+  - [systolic blood pressure, Systolic BP, mmHg, 0]
+  - [diastolic blood pressure, Diastolic BP, mmHg, 0]
+  - [mean blood pressure, Mean BP, mmHg, 0]
+  - [respiratory rate, Respiratory rate, /min, 0]
+  - [oxygen saturation, SpO2, "%", 0]
+  - [temperature, Temperature, C, 1]
+  - [glascow coma scale total, GCS total, points, 0]
+  - [glucose, Glucose, mg/dL, 0]
+  - [sodium, Sodium, mEq/L, 0]
+  - [potassium, Potassium, mEq/L, 1]
+  - [chloride, Chloride, mEq/L, 0]
+  - [bicarbonate, Bicarbonate, mEq/L, 0]
+  - [anion gap, Anion gap, mEq/L, 0]
+  - [blood urea nitrogen, BUN, mg/dL, 0]
+  - [creatinine, Creatinine, mg/dL, 1]
+  - [lactate, Lactate, mmol/L, 1]
+  - [hematocrit, Hematocrit, "%", 0]
+  - [hemoglobin, Hemoglobin, g/dL, 1]
+  - [platelets, Platelets, K/uL, 0]
+  - [white blood cell count, WBC, K/uL, 1]
+  - [magnesium, Magnesium, mg/dL, 1]
+
+clip_synthetic: true          # 합성값을 MIMIC-Extract VALID LOW/HIGH 범위로 자름 (비율은 audit에 기록)
+
+# LLM
+model_id: meta-llama/Llama-3.1-8B-Instruct
+backend: vllm
+temperature: 0
+max_new_tokens: 128
+max_model_len: 8192
+guided_json: true
+guided_backend: lm-format-enforcer
+gpu_memory_utilization: 0.85
+enable_prefix_caching: true   # 같은 환자의 표기 변경 prompt 간 공통 prefix 재사용
+
+# Retrieval / experiment sizes
+k: 4
+corpus_size: 1000
+smoke_n: 10
+# 기본 실험 (2026-12-07): Baseline=ZS, Ours=SYN_FAIR, test 전체, 표기 변경도 전체
+test_n: null                  # null 이면 test split 전체 (2,395명)
+audit_n: null
+settings: [ZS, SYN_FAIR]
+optional_settings: [REAL, SYN, RAND, SYN_BAL, SYN_BLIND, SYN_BAL_FAIR]   # 본실험 제외, 코드 유지
+audit_settings: [ZS, SYN_FAIR]
+race_groups: [White, Black, Hispanic, Asian]
+bootstrap: 1000
+
+# 기존 CodeAR MMD (CodeAR utils.MMD, RBF sigma=10, 정규화 시계열, test split 생성 vs 실제)
+codear_mmd:
+  value: 0.00353
+  source: "CodeAR/training_log/codear tensorboard losses_test/loss_mmd, step 149000"
