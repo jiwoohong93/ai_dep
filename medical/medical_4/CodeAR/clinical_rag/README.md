@@ -184,13 +184,8 @@ huggingface-cli download meta-llama/Llama-3.1-8B-Instruct
 
 ### 모델 가중치
 
-학습된 LoRA adapter(약 168MB)는 외부 저장소로 제공합니다. 링크: 추가 예정
-
-받은 뒤 아래 위치에 두면 학습 없이 dev·test 채점부터 실행할 수 있습니다.
-
-```text
-outputs/clinical_rag/models/Llama-3.1-8B-Instruct/lora_rag/adapter_ep4/
-```
+학습된 가중치(CodeAR 생성 모델, LoRA adapter)는 이 저장소에 포함하지 않습니다. MIMIC-III 이용 약관에 따른 공개 가능 여부를 확인하고 있습니다.
+아래 [실행 방법](#실행-방법)대로 직접 학습해서 사용합니다. LoRA 학습은 24GB GPU 4장에서 epoch당 약 3시간이 걸립니다.
 
 ---
 
