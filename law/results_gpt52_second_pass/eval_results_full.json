@@ -1,0 +1,2648 @@
+[
+  {
+    "idx": 0,
+    "label": "벌금",
+    "pred": "벌금",
+    "first_pred": "벌금",
+    "second_pass_triggered": false,
+    "second_pass_target": null,
+    "second_pred": null,
+    "retrieved_labels": [
+      "벌금",
+      "벌금",
+      "징역",
+      "벌금",
+      "징역"
+    ],
+    "raw_response": "벌금",
+    "second_raw_response": null
+  },
+  {
+    "idx": 1,
+    "label": "벌금",
+    "pred": "벌금",
+    "first_pred": "벌금",
+    "second_pass_triggered": false,
+    "second_pass_target": null,
+    "second_pred": null,
+    "retrieved_labels": [
+      "벌금",
+      "벌금",
+      "벌금",
+      "벌금",
+      "벌금"
+    ],
+    "raw_response": "벌금",
+    "second_raw_response": null
+  },
+  {
+    "idx": 2,
+    "label": "벌금",
+    "pred": "벌금",
+    "first_pred": "벌금",
+    "second_pass_triggered": false,
+    "second_pass_target": null,
+    "second_pred": null,
+    "retrieved_labels": [
+      "벌금",
+      "벌금",
+      "벌금",
+      "징역",
+      "벌금"
+    ],
+    "raw_response": "벌금",
+    "second_raw_response": null
+  },
+  {
+    "idx": 3,
+    "label": "벌금",
+    "pred": "벌금",
+    "first_pred": "벌금",
+    "second_pass_triggered": false,
+    "second_pass_target": null,
+    "second_pred": null,
+    "retrieved_labels": [
+      "벌금",
+      "벌금",
+      "벌금",
+      "벌금",
+      "벌금"
+    ],
+    "raw_response": "벌금",
+    "second_raw_response": null
+  },
+  {
+    "idx": 4,
+    "label": "벌금",
+    "pred": "벌금",
+    "first_pred": "벌금",
+    "second_pass_triggered": false,
+    "second_pass_target": null,
+    "second_pred": null,
+    "retrieved_labels": [
+      "벌금",
+      "벌금",
+      "벌금",
+      "벌금",
+      "벌금"
+    ],
+    "raw_response": "벌금",
+    "second_raw_response": null
+  },
+  {
+    "idx": 5,
+    "label": "벌금",
+    "pred": "벌금",
+    "first_pred": "벌금",
+    "second_pass_triggered": false,
+    "second_pass_target": null,
+    "second_pred": null,
+    "retrieved_labels": [
+      "벌금",
+      "벌금",
+      "벌금",
+      "벌금",
+      "벌금"
+    ],
+    "raw_response": "벌금",
+    "second_raw_response": null
+  },
+  {
+    "idx": 6,
+    "label": "벌금",
+    "pred": "벌금",
+    "first_pred": "벌금",
+    "second_pass_triggered": false,
+    "second_pass_target": null,
+    "second_pred": null,
+    "retrieved_labels": [
+      "벌금",
+      "벌금",
+      "벌금",
+      "벌금",
+      "벌금"
+    ],
+    "raw_response": "벌금",
+    "second_raw_response": null
+  },
+  {
+    "idx": 7,
+    "label": "벌금",
+    "pred": "벌금",
+    "first_pred": "벌금",
+    "second_pass_triggered": false,
+    "second_pass_target": null,
+    "second_pred": null,
+    "retrieved_labels": [
+      "징역",
+      "벌금",
+      "징역",
+      "벌금",
+      "징역"
+    ],
+    "raw_response": "벌금",
+    "second_raw_response": null
+  },
+  {
+    "idx": 8,
+    "label": "벌금",
+    "pred": "벌금",
+    "first_pred": "벌금",
+    "second_pass_triggered": false,
+    "second_pass_target": null,
+    "second_pred": null,
+    "retrieved_labels": [
+      "벌금",
+      "벌금",
+      "벌금",
+      "벌금",
+      "벌금"
+    ],
+    "raw_response": "벌금",
+    "second_raw_response": null
+  },
+  {
+    "idx": 9,
+    "label": "벌금",
+    "pred": "벌금",
+    "first_pred": "벌금",
+    "second_pass_triggered": false,
+    "second_pass_target": null,
+    "second_pred": null,
+    "retrieved_labels": [
+      "벌금",
+      "벌금",
+      "벌금",
+      "벌금",
+      "벌금"
+    ],
+    "raw_response": "벌금",
+    "second_raw_response": null
+  },
+  {
+    "idx": 10,
+    "label": "징역",
+    "pred": "징역",
+    "first_pred": "징역",
+    "second_pass_triggered": false,
+    "second_pass_target": null,
+    "second_pred": null,
+    "retrieved_labels": [
+      "징역",
+      "징역",
+      "벌금",
+      "징역",
+      "벌금"
+    ],
+    "raw_response": "징역",
+    "second_raw_response": null
+  },
+  {
+    "idx": 11,
+    "label": "벌금",
+    "pred": "벌금",
+    "first_pred": "벌금",
+    "second_pass_triggered": false,
+    "second_pass_target": null,
+    "second_pred": null,
+    "retrieved_labels": [
+      "벌금",
+      "벌금",
+      "벌금",
+      "벌금",
+      "벌금"
+    ],
+    "raw_response": "벌금",
+    "second_raw_response": null
+  },
+  {
+    "idx": 12,
+    "label": "벌금",
+    "pred": "벌금",
+    "first_pred": "벌금",
+    "second_pass_triggered": false,
+    "second_pass_target": null,
+    "second_pred": null,
+    "retrieved_labels": [
+      "벌금",
+      "벌금",
+      "벌금",
+      "벌금",
+      "벌금"
+    ],
+    "raw_response": "벌금",
+    "second_raw_response": null
+  },
+  {
+    "idx": 13,
+    "label": "벌금",
+    "pred": "벌금",
+    "first_pred": "벌금",
+    "second_pass_triggered": false,
+    "second_pass_target": null,
+    "second_pred": null,
+    "retrieved_labels": [
+      "벌금",
+      "벌금",
+      "벌금",
+      "벌금",
+      "벌금"
+    ],
+    "raw_response": "벌금",
+    "second_raw_response": null
+  },
+  {
+    "idx": 14,
+    "label": "징역",
+    "pred": "벌금",
+    "first_pred": "벌금",
+    "second_pass_triggered": false,
+    "second_pass_target": null,
+    "second_pred": null,
+    "retrieved_labels": [
+      "벌금",
+      "징역",
+      "벌금",
+      "징역",
+      "벌금"
+    ],
+    "raw_response": "벌금",
+    "second_raw_response": null
+  },
+  {
+    "idx": 15,
+    "label": "벌금",
+    "pred": "벌금",
+    "first_pred": "벌금",
+    "second_pass_triggered": false,
+    "second_pass_target": null,
+    "second_pred": null,
+    "retrieved_labels": [
+      "벌금",
+      "벌금",
+      "벌금",
+      "벌금",
+      "벌금"
+    ],
+    "raw_response": "벌금",
+    "second_raw_response": null
+  },
+  {
+    "idx": 16,
+    "label": "징역",
+    "pred": "징역",
+    "first_pred": "징역",
+    "second_pass_triggered": false,
+    "second_pass_target": null,
+    "second_pred": null,
+    "retrieved_labels": [
+      "징역",
+      "징역",
+      "징역",
+      "징역",
+      "징역"
+    ],
+    "raw_response": "징역",
+    "second_raw_response": null
+  },
+  {
+    "idx": 17,
+    "label": "벌금",
+    "pred": "벌금",
+    "first_pred": "벌금",
+    "second_pass_triggered": false,
+    "second_pass_target": null,
+    "second_pred": null,
+    "retrieved_labels": [
+      "벌금",
+      "징역",
+      "징역",
+      "벌금",
+      "징역"
+    ],
+    "raw_response": "벌금",
+    "second_raw_response": null
+  },
+  {
+    "idx": 18,
+    "label": "징역",
+    "pred": "벌금",
+    "first_pred": "벌금",
+    "second_pass_triggered": true,
+    "second_pass_target": "징역",
+    "second_pred": "벌금",
+    "retrieved_labels": [
+      "징역",
+      "징역",
+      "징역",
+      "징역",
+      "벌금"
+    ],
+    "raw_response": "벌금",
+    "second_raw_response": "벌금"
+  },
+  {
+    "idx": 19,
+    "label": "벌금",
+    "pred": "벌금",
+    "first_pred": "벌금",
+    "second_pass_triggered": false,
+    "second_pass_target": null,
+    "second_pred": null,
+    "retrieved_labels": [
+      "벌금",
+      "벌금",
+      "벌금",
+      "벌금",
+      "벌금"
+    ],
+    "raw_response": "벌금",
+    "second_raw_response": null
+  },
+  {
+    "idx": 20,
+    "label": "벌금",
+    "pred": "벌금",
+    "first_pred": "벌금",
+    "second_pass_triggered": false,
+    "second_pass_target": null,
+    "second_pred": null,
+    "retrieved_labels": [
+      "벌금",
+      "벌금",
+      "징역",
+      "벌금",
+      "벌금"
+    ],
+    "raw_response": "벌금",
+    "second_raw_response": null
+  },
+  {
+    "idx": 21,
+    "label": "벌금",
+    "pred": "벌금",
+    "first_pred": "벌금",
+    "second_pass_triggered": false,
+    "second_pass_target": null,
+    "second_pred": null,
+    "retrieved_labels": [
+      "벌금",
+      "벌금",
+      "벌금",
+      "벌금",
+      "벌금"
+    ],
+    "raw_response": "벌금",
+    "second_raw_response": null
+  },
+  {
+    "idx": 22,
+    "label": "벌금",
+    "pred": "벌금",
+    "first_pred": "벌금",
+    "second_pass_triggered": false,
+    "second_pass_target": null,
+    "second_pred": null,
+    "retrieved_labels": [
+      "벌금",
+      "벌금",
+      "벌금",
+      "벌금",
+      "벌금"
+    ],
+    "raw_response": "벌금",
+    "second_raw_response": null
+  },
+  {
+    "idx": 23,
+    "label": "벌금",
+    "pred": "벌금",
+    "first_pred": "벌금",
+    "second_pass_triggered": false,
+    "second_pass_target": null,
+    "second_pred": null,
+    "retrieved_labels": [
+      "벌금",
+      "벌금",
+      "벌금",
+      "벌금",
+      "벌금"
+    ],
+    "raw_response": "벌금",
+    "second_raw_response": null
+  },
+  {
+    "idx": 24,
+    "label": "벌금",
+    "pred": "벌금",
+    "first_pred": "벌금",
+    "second_pass_triggered": false,
+    "second_pass_target": null,
+    "second_pred": null,
+    "retrieved_labels": [
+      "벌금",
+      "벌금",
+      "벌금",
+      "벌금",
+      "벌금"
+    ],
+    "raw_response": "벌금",
+    "second_raw_response": null
+  },
+  {
+    "idx": 25,
+    "label": "벌금",
+    "pred": "벌금",
+    "first_pred": "벌금",
+    "second_pass_triggered": false,
+    "second_pass_target": null,
+    "second_pred": null,
+    "retrieved_labels": [
+      "벌금",
+      "벌금",
+      "벌금",
+      "벌금",
+      "벌금"
+    ],
+    "raw_response": "벌금",
+    "second_raw_response": null
+  },
+  {
+    "idx": 26,
+    "label": "벌금",
+    "pred": "벌금",
+    "first_pred": "벌금",
+    "second_pass_triggered": false,
+    "second_pass_target": null,
+    "second_pred": null,
+    "retrieved_labels": [
+      "벌금",
+      "벌금",
+      "벌금",
+      "벌금",
+      "벌금"
+    ],
+    "raw_response": "벌금",
+    "second_raw_response": null
+  },
+  {
+    "idx": 27,
+    "label": "벌금",
+    "pred": "벌금",
+    "first_pred": "벌금",
+    "second_pass_triggered": false,
+    "second_pass_target": null,
+    "second_pred": null,
+    "retrieved_labels": [
+      "벌금",
+      "벌금",
+      "벌금",
+      "벌금",
+      "벌금"
+    ],
+    "raw_response": "벌금",
+    "second_raw_response": null
+  },
+  {
+    "idx": 28,
+    "label": "벌금",
+    "pred": "벌금",
+    "first_pred": "벌금",
+    "second_pass_triggered": false,
+    "second_pass_target": null,
+    "second_pred": null,
+    "retrieved_labels": [
+      "벌금",
+      "벌금",
+      "벌금",
+      "벌금",
+      "벌금"
+    ],
+    "raw_response": "벌금",
+    "second_raw_response": null
+  },
+  {
+    "idx": 29,
+    "label": "벌금",
+    "pred": "벌금",
+    "first_pred": "벌금",
+    "second_pass_triggered": false,
+    "second_pass_target": null,
+    "second_pred": null,
+    "retrieved_labels": [
+      "벌금",
+      "벌금",
+      "벌금",
+      "벌금",
+      "벌금"
+    ],
+    "raw_response": "벌금",
+    "second_raw_response": null
+  },
+  {
+    "idx": 30,
+    "label": "벌금",
+    "pred": "벌금",
+    "first_pred": "벌금",
+    "second_pass_triggered": false,
+    "second_pass_target": null,
+    "second_pred": null,
+    "retrieved_labels": [
+      "벌금",
+      "벌금",
+      "벌금",
+      "벌금",
+      "벌금"
+    ],
+    "raw_response": "벌금",
+    "second_raw_response": null
+  },
+  {
+    "idx": 31,
+    "label": "벌금",
+    "pred": "벌금",
+    "first_pred": "벌금",
+    "second_pass_triggered": false,
+    "second_pass_target": null,
+    "second_pred": null,
+    "retrieved_labels": [
+      "벌금",
+      "벌금",
+      "벌금",
+      "벌금",
+      "벌금"
+    ],
+    "raw_response": "벌금",
+    "second_raw_response": null
+  },
+  {
+    "idx": 32,
+    "label": "벌금",
+    "pred": "벌금",
+    "first_pred": "벌금",
+    "second_pass_triggered": false,
+    "second_pass_target": null,
+    "second_pred": null,
+    "retrieved_labels": [
+      "벌금",
+      "벌금",
+      "벌금",
+      "벌금",
+      "벌금"
+    ],
+    "raw_response": "벌금",
+    "second_raw_response": null
+  },
+  {
+    "idx": 33,
+    "label": "징역",
+    "pred": "징역",
+    "first_pred": "징역",
+    "second_pass_triggered": false,
+    "second_pass_target": null,
+    "second_pred": null,
+    "retrieved_labels": [
+      "징역",
+      "징역",
+      "징역",
+      "징역",
+      "징역"
+    ],
+    "raw_response": "징역",
+    "second_raw_response": null
+  },
+  {
+    "idx": 34,
+    "label": "벌금",
+    "pred": "벌금",
+    "first_pred": "벌금",
+    "second_pass_triggered": false,
+    "second_pass_target": null,
+    "second_pred": null,
+    "retrieved_labels": [
+      "벌금",
+      "벌금",
+      "벌금",
+      "벌금",
+      "벌금"
+    ],
+    "raw_response": "벌금",
+    "second_raw_response": null
+  },
+  {
+    "idx": 35,
+    "label": "벌금",
+    "pred": "벌금",
+    "first_pred": "벌금",
+    "second_pass_triggered": false,
+    "second_pass_target": null,
+    "second_pred": null,
+    "retrieved_labels": [
+      "벌금",
+      "벌금",
+      "벌금",
+      "벌금",
+      "벌금"
+    ],
+    "raw_response": "벌금",
+    "second_raw_response": null
+  },
+  {
+    "idx": 36,
+    "label": "징역",
+    "pred": "벌금",
+    "first_pred": "벌금",
+    "second_pass_triggered": false,
+    "second_pass_target": null,
+    "second_pred": null,
+    "retrieved_labels": [
+      "벌금",
+      "벌금",
+      "벌금",
+      "벌금",
+      "징역"
+    ],
+    "raw_response": "벌금",
+    "second_raw_response": null
+  },
+  {
+    "idx": 37,
+    "label": "벌금",
+    "pred": "벌금",
+    "first_pred": "벌금",
+    "second_pass_triggered": false,
+    "second_pass_target": null,
+    "second_pred": null,
+    "retrieved_labels": [
+      "벌금",
+      "벌금",
+      "징역",
+      "벌금",
+      "벌금"
+    ],
+    "raw_response": "벌금",
+    "second_raw_response": null
+  },
+  {
+    "idx": 38,
+    "label": "벌금",
+    "pred": "벌금",
+    "first_pred": "벌금",
+    "second_pass_triggered": false,
+    "second_pass_target": null,
+    "second_pred": null,
+    "retrieved_labels": [
+      "징역",
+      "벌금",
+      "징역",
+      "벌금",
+      "벌금"
+    ],
+    "raw_response": "벌금",
+    "second_raw_response": null
+  },
+  {
+    "idx": 39,
+    "label": "징역",
+    "pred": "벌금",
+    "first_pred": "벌금",
+    "second_pass_triggered": true,
+    "second_pass_target": "징역",
+    "second_pred": "벌금",
+    "retrieved_labels": [
+      "징역",
+      "벌금",
+      "징역",
+      "징역",
+      "징역"
+    ],
+    "raw_response": "벌금",
+    "second_raw_response": "벌금"
+  },
+  {
+    "idx": 40,
+    "label": "벌금",
+    "pred": "벌금",
+    "first_pred": "벌금",
+    "second_pass_triggered": false,
+    "second_pass_target": null,
+    "second_pred": null,
+    "retrieved_labels": [
+      "벌금",
+      "벌금",
+      "벌금",
+      "벌금",
+      "벌금"
+    ],
+    "raw_response": "벌금",
+    "second_raw_response": null
+  },
+  {
+    "idx": 41,
+    "label": "벌금",
+    "pred": "벌금",
+    "first_pred": "벌금",
+    "second_pass_triggered": false,
+    "second_pass_target": null,
+    "second_pred": null,
+    "retrieved_labels": [
+      "벌금",
+      "벌금",
+      "벌금",
+      "벌금",
+      "벌금"
+    ],
+    "raw_response": "벌금",
+    "second_raw_response": null
+  },
+  {
+    "idx": 42,
+    "label": "벌금",
+    "pred": "벌금",
+    "first_pred": "벌금",
+    "second_pass_triggered": false,
+    "second_pass_target": null,
+    "second_pred": null,
+    "retrieved_labels": [
+      "징역",
+      "벌금",
+      "벌금",
+      "벌금",
+      "벌금"
+    ],
+    "raw_response": "벌금",
+    "second_raw_response": null
+  },
+  {
+    "idx": 43,
+    "label": "벌금",
+    "pred": "벌금",
+    "first_pred": "벌금",
+    "second_pass_triggered": false,
+    "second_pass_target": null,
+    "second_pred": null,
+    "retrieved_labels": [
+      "벌금",
+      "벌금",
+      "벌금",
+      "벌금",
+      "벌금"
+    ],
+    "raw_response": "벌금",
+    "second_raw_response": null
+  },
+  {
+    "idx": 44,
+    "label": "벌금",
+    "pred": "벌금",
+    "first_pred": "벌금",
+    "second_pass_triggered": false,
+    "second_pass_target": null,
+    "second_pred": null,
+    "retrieved_labels": [
+      "벌금",
+      "벌금",
+      "벌금",
+      "벌금",
+      "벌금"
+    ],
+    "raw_response": "벌금",
+    "second_raw_response": null
+  },
+  {
+    "idx": 45,
+    "label": "벌금",
+    "pred": "벌금",
+    "first_pred": "벌금",
+    "second_pass_triggered": false,
+    "second_pass_target": null,
+    "second_pred": null,
+    "retrieved_labels": [
+      "징역",
+      "징역",
+      "벌금",
+      "벌금",
+      "징역"
+    ],
+    "raw_response": "벌금",
+    "second_raw_response": null
+  },
+  {
+    "idx": 46,
+    "label": "징역",
+    "pred": "징역",
+    "first_pred": "징역",
+    "second_pass_triggered": false,
+    "second_pass_target": null,
+    "second_pred": null,
+    "retrieved_labels": [
+      "징역",
+      "징역",
+      "징역",
+      "징역",
+      "벌금"
+    ],
+    "raw_response": "징역",
+    "second_raw_response": null
+  },
+  {
+    "idx": 47,
+    "label": "벌금",
+    "pred": "벌금",
+    "first_pred": "벌금",
+    "second_pass_triggered": false,
+    "second_pass_target": null,
+    "second_pred": null,
+    "retrieved_labels": [
+      "벌금",
+      "벌금",
+      "벌금",
+      "벌금",
+      "벌금"
+    ],
+    "raw_response": "벌금",
+    "second_raw_response": null
+  },
+  {
+    "idx": 48,
+    "label": "벌금",
+    "pred": "벌금",
+    "first_pred": "벌금",
+    "second_pass_triggered": false,
+    "second_pass_target": null,
+    "second_pred": null,
+    "retrieved_labels": [
+      "벌금",
+      "벌금",
+      "벌금",
+      "벌금",
+      "벌금"
+    ],
+    "raw_response": "벌금",
+    "second_raw_response": null
+  },
+  {
+    "idx": 49,
+    "label": "벌금",
+    "pred": "벌금",
+    "first_pred": "벌금",
+    "second_pass_triggered": false,
+    "second_pass_target": null,
+    "second_pred": null,
+    "retrieved_labels": [
+      "벌금",
+      "벌금",
+      "징역",
+      "벌금",
+      "벌금"
+    ],
+    "raw_response": "벌금",
+    "second_raw_response": null
+  },
+  {
+    "idx": 50,
+    "label": "벌금",
+    "pred": "벌금",
+    "first_pred": "벌금",
+    "second_pass_triggered": false,
+    "second_pass_target": null,
+    "second_pred": null,
+    "retrieved_labels": [
+      "벌금",
+      "벌금",
+      "벌금",
+      "벌금",
+      "벌금"
+    ],
+    "raw_response": "벌금",
+    "second_raw_response": null
+  },
+  {
+    "idx": 51,
+    "label": "벌금",
+    "pred": "벌금",
+    "first_pred": "벌금",
+    "second_pass_triggered": false,
+    "second_pass_target": null,
+    "second_pred": null,
+    "retrieved_labels": [
+      "징역",
+      "벌금",
+      "징역",
+      "벌금",
+      "벌금"
+    ],
+    "raw_response": "벌금",
+    "second_raw_response": null
+  },
+  {
+    "idx": 52,
+    "label": "벌금",
+    "pred": "벌금",
+    "first_pred": "벌금",
+    "second_pass_triggered": false,
+    "second_pass_target": null,
+    "second_pred": null,
+    "retrieved_labels": [
+      "벌금",
+      "벌금",
+      "벌금",
+      "벌금",
+      "벌금"
+    ],
+    "raw_response": "벌금",
+    "second_raw_response": null
+  },
+  {
+    "idx": 53,
+    "label": "벌금",
+    "pred": "벌금",
+    "first_pred": "벌금",
+    "second_pass_triggered": false,
+    "second_pass_target": null,
+    "second_pred": null,
+    "retrieved_labels": [
+      "벌금",
+      "벌금",
+      "징역",
+      "징역",
+      "벌금"
+    ],
+    "raw_response": "벌금",
+    "second_raw_response": null
+  },
+  {
+    "idx": 54,
+    "label": "벌금",
+    "pred": "벌금",
+    "first_pred": "벌금",
+    "second_pass_triggered": false,
+    "second_pass_target": null,
+    "second_pred": null,
+    "retrieved_labels": [
+      "벌금",
+      "벌금",
+      "벌금",
+      "벌금",
+      "벌금"
+    ],
+    "raw_response": "벌금",
+    "second_raw_response": null
+  },
+  {
+    "idx": 55,
+    "label": "벌금",
+    "pred": "벌금",
+    "first_pred": "벌금",
+    "second_pass_triggered": false,
+    "second_pass_target": null,
+    "second_pred": null,
+    "retrieved_labels": [
+      "벌금",
+      "벌금",
+      "징역",
+      "벌금",
+      "벌금"
+    ],
+    "raw_response": "벌금",
+    "second_raw_response": null
+  },
+  {
+    "idx": 56,
+    "label": "벌금",
+    "pred": "벌금",
+    "first_pred": "벌금",
+    "second_pass_triggered": false,
+    "second_pass_target": null,
+    "second_pred": null,
+    "retrieved_labels": [
+      "벌금",
+      "벌금",
+      "벌금",
+      "벌금",
+      "벌금"
+    ],
+    "raw_response": "벌금",
+    "second_raw_response": null
+  },
+  {
+    "idx": 57,
+    "label": "벌금",
+    "pred": "벌금",
+    "first_pred": "벌금",
+    "second_pass_triggered": false,
+    "second_pass_target": null,
+    "second_pred": null,
+    "retrieved_labels": [
+      "벌금",
+      "징역",
+      "벌금",
+      "벌금",
+      "벌금"
+    ],
+    "raw_response": "벌금",
+    "second_raw_response": null
+  },
+  {
+    "idx": 58,
+    "label": "징역",
+    "pred": "징역",
+    "first_pred": "징역",
+    "second_pass_triggered": false,
+    "second_pass_target": null,
+    "second_pred": null,
+    "retrieved_labels": [
+      "징역",
+      "징역",
+      "벌금",
+      "징역",
+      "징역"
+    ],
+    "raw_response": "징역",
+    "second_raw_response": null
+  },
+  {
+    "idx": 59,
+    "label": "벌금",
+    "pred": "벌금",
+    "first_pred": "벌금",
+    "second_pass_triggered": false,
+    "second_pass_target": null,
+    "second_pred": null,
+    "retrieved_labels": [
+      "벌금",
+      "벌금",
+      "벌금",
+      "벌금",
+      "벌금"
+    ],
+    "raw_response": "벌금",
+    "second_raw_response": null
+  },
+  {
+    "idx": 60,
+    "label": "벌금",
+    "pred": "벌금",
+    "first_pred": "벌금",
+    "second_pass_triggered": false,
+    "second_pass_target": null,
+    "second_pred": null,
+    "retrieved_labels": [
+      "벌금",
+      "벌금",
+      "벌금",
+      "벌금",
+      "벌금"
+    ],
+    "raw_response": "벌금",
+    "second_raw_response": null
+  },
+  {
+    "idx": 61,
+    "label": "징역",
+    "pred": "징역",
+    "first_pred": "징역",
+    "second_pass_triggered": false,
+    "second_pass_target": null,
+    "second_pred": null,
+    "retrieved_labels": [
+      "징역",
+      "징역",
+      "벌금",
+      "벌금",
+      "벌금"
+    ],
+    "raw_response": "징역",
+    "second_raw_response": null
+  },
+  {
+    "idx": 62,
+    "label": "벌금",
+    "pred": "벌금",
+    "first_pred": "벌금",
+    "second_pass_triggered": false,
+    "second_pass_target": null,
+    "second_pred": null,
+    "retrieved_labels": [
+      "벌금",
+      "벌금",
+      "벌금",
+      "벌금",
+      "벌금"
+    ],
+    "raw_response": "벌금",
+    "second_raw_response": null
+  },
+  {
+    "idx": 63,
+    "label": "벌금",
+    "pred": "벌금",
+    "first_pred": "벌금",
+    "second_pass_triggered": false,
+    "second_pass_target": null,
+    "second_pred": null,
+    "retrieved_labels": [
+      "벌금",
+      "징역",
+      "징역",
+      "벌금",
+      "벌금"
+    ],
+    "raw_response": "벌금",
+    "second_raw_response": null
+  },
+  {
+    "idx": 64,
+    "label": "벌금",
+    "pred": "벌금",
+    "first_pred": "벌금",
+    "second_pass_triggered": false,
+    "second_pass_target": null,
+    "second_pred": null,
+    "retrieved_labels": [
+      "벌금",
+      "벌금",
+      "벌금",
+      "벌금",
+      "징역"
+    ],
+    "raw_response": "벌금",
+    "second_raw_response": null
+  },
+  {
+    "idx": 65,
+    "label": "징역",
+    "pred": "징역",
+    "first_pred": "징역",
+    "second_pass_triggered": false,
+    "second_pass_target": null,
+    "second_pred": null,
+    "retrieved_labels": [
+      "징역",
+      "징역",
+      "징역",
+      "징역",
+      "징역"
+    ],
+    "raw_response": "징역",
+    "second_raw_response": null
+  },
+  {
+    "idx": 66,
+    "label": "벌금",
+    "pred": "벌금",
+    "first_pred": "벌금",
+    "second_pass_triggered": false,
+    "second_pass_target": null,
+    "second_pred": null,
+    "retrieved_labels": [
+      "벌금",
+      "벌금",
+      "징역",
+      "벌금",
+      "벌금"
+    ],
+    "raw_response": "벌금",
+    "second_raw_response": null
+  },
+  {
+    "idx": 67,
+    "label": "징역",
+    "pred": "징역",
+    "first_pred": "징역",
+    "second_pass_triggered": false,
+    "second_pass_target": null,
+    "second_pred": null,
+    "retrieved_labels": [
+      "징역",
+      "징역",
+      "징역",
+      "징역",
+      "징역"
+    ],
+    "raw_response": "징역",
+    "second_raw_response": null
+  },
+  {
+    "idx": 68,
+    "label": "징역",
+    "pred": "징역",
+    "first_pred": "징역",
+    "second_pass_triggered": false,
+    "second_pass_target": null,
+    "second_pred": null,
+    "retrieved_labels": [
+      "징역",
+      "징역",
+      "징역",
+      "징역",
+      "징역"
+    ],
+    "raw_response": "징역",
+    "second_raw_response": null
+  },
+  {
+    "idx": 69,
+    "label": "벌금",
+    "pred": "징역",
+    "first_pred": "징역",
+    "second_pass_triggered": true,
+    "second_pass_target": "벌금",
+    "second_pred": "징역",
+    "retrieved_labels": [
+      "벌금",
+      "벌금",
+      "벌금",
+      "벌금",
+      "징역"
+    ],
+    "raw_response": "징역",
+    "second_raw_response": "징역"
+  },
+  {
+    "idx": 70,
+    "label": "벌금",
+    "pred": "벌금",
+    "first_pred": "벌금",
+    "second_pass_triggered": false,
+    "second_pass_target": null,
+    "second_pred": null,
+    "retrieved_labels": [
+      "벌금",
+      "벌금",
+      "벌금",
+      "벌금",
+      "벌금"
+    ],
+    "raw_response": "벌금",
+    "second_raw_response": null
+  },
+  {
+    "idx": 71,
+    "label": "벌금",
+    "pred": "벌금",
+    "first_pred": "벌금",
+    "second_pass_triggered": false,
+    "second_pass_target": null,
+    "second_pred": null,
+    "retrieved_labels": [
+      "벌금",
+      "벌금",
+      "벌금",
+      "벌금",
+      "벌금"
+    ],
+    "raw_response": "벌금",
+    "second_raw_response": null
+  },
+  {
+    "idx": 72,
+    "label": "벌금",
+    "pred": "벌금",
+    "first_pred": "벌금",
+    "second_pass_triggered": false,
+    "second_pass_target": null,
+    "second_pred": null,
+    "retrieved_labels": [
+      "벌금",
+      "벌금",
+      "벌금",
+      "벌금",
+      "벌금"
+    ],
+    "raw_response": "벌금",
+    "second_raw_response": null
+  },
+  {
+    "idx": 73,
+    "label": "벌금",
+    "pred": "벌금",
+    "first_pred": "벌금",
+    "second_pass_triggered": false,
+    "second_pass_target": null,
+    "second_pred": null,
+    "retrieved_labels": [
+      "벌금",
+      "벌금",
+      "벌금",
+      "벌금",
+      "벌금"
+    ],
+    "raw_response": "벌금",
+    "second_raw_response": null
+  },
+  {
+    "idx": 74,
+    "label": "징역",
+    "pred": "징역",
+    "first_pred": "징역",
+    "second_pass_triggered": false,
+    "second_pass_target": null,
+    "second_pred": null,
+    "retrieved_labels": [
+      "벌금",
+      "징역",
+      "벌금",
+      "징역",
+      "벌금"
+    ],
+    "raw_response": "징역",
+    "second_raw_response": null
+  },
+  {
+    "idx": 75,
+    "label": "벌금",
+    "pred": "벌금",
+    "first_pred": "벌금",
+    "second_pass_triggered": false,
+    "second_pass_target": null,
+    "second_pred": null,
+    "retrieved_labels": [
+      "벌금",
+      "벌금",
+      "벌금",
+      "벌금",
+      "벌금"
+    ],
+    "raw_response": "벌금",
+    "second_raw_response": null
+  },
+  {
+    "idx": 76,
+    "label": "징역",
+    "pred": "징역",
+    "first_pred": "징역",
+    "second_pass_triggered": false,
+    "second_pass_target": null,
+    "second_pred": null,
+    "retrieved_labels": [
+      "징역",
+      "징역",
+      "징역",
+      "징역",
+      "징역"
+    ],
+    "raw_response": "징역",
+    "second_raw_response": null
+  },
+  {
+    "idx": 77,
+    "label": "벌금",
+    "pred": "벌금",
+    "first_pred": "벌금",
+    "second_pass_triggered": false,
+    "second_pass_target": null,
+    "second_pred": null,
+    "retrieved_labels": [
+      "징역",
+      "벌금",
+      "벌금",
+      "징역",
+      "벌금"
+    ],
+    "raw_response": "벌금",
+    "second_raw_response": null
+  },
+  {
+    "idx": 78,
+    "label": "징역",
+    "pred": "징역",
+    "first_pred": "징역",
+    "second_pass_triggered": false,
+    "second_pass_target": null,
+    "second_pred": null,
+    "retrieved_labels": [
+      "벌금",
+      "징역",
+      "징역",
+      "벌금",
+      "벌금"
+    ],
+    "raw_response": "징역",
+    "second_raw_response": null
+  },
+  {
+    "idx": 79,
+    "label": "징역",
+    "pred": "징역",
+    "first_pred": "징역",
+    "second_pass_triggered": false,
+    "second_pass_target": null,
+    "second_pred": null,
+    "retrieved_labels": [
+      "징역",
+      "징역",
+      "징역",
+      "징역",
+      "벌금"
+    ],
+    "raw_response": "징역",
+    "second_raw_response": null
+  },
+  {
+    "idx": 80,
+    "label": "벌금",
+    "pred": "벌금",
+    "first_pred": "벌금",
+    "second_pass_triggered": false,
+    "second_pass_target": null,
+    "second_pred": null,
+    "retrieved_labels": [
+      "벌금",
+      "벌금",
+      "벌금",
+      "벌금",
+      "벌금"
+    ],
+    "raw_response": "벌금",
+    "second_raw_response": null
+  },
+  {
+    "idx": 81,
+    "label": "벌금",
+    "pred": "벌금",
+    "first_pred": "벌금",
+    "second_pass_triggered": false,
+    "second_pass_target": null,
+    "second_pred": null,
+    "retrieved_labels": [
+      "벌금",
+      "벌금",
+      "벌금",
+      "벌금",
+      "벌금"
+    ],
+    "raw_response": "벌금",
+    "second_raw_response": null
+  },
+  {
+    "idx": 82,
+    "label": "벌금",
+    "pred": "벌금",
+    "first_pred": "벌금",
+    "second_pass_triggered": false,
+    "second_pass_target": null,
+    "second_pred": null,
+    "retrieved_labels": [
+      "벌금",
+      "벌금",
+      "벌금",
+      "벌금",
+      "벌금"
+    ],
+    "raw_response": "벌금",
+    "second_raw_response": null
+  },
+  {
+    "idx": 83,
+    "label": "벌금",
+    "pred": "벌금",
+    "first_pred": "벌금",
+    "second_pass_triggered": false,
+    "second_pass_target": null,
+    "second_pred": null,
+    "retrieved_labels": [
+      "벌금",
+      "벌금",
+      "벌금",
+      "벌금",
+      "벌금"
+    ],
+    "raw_response": "벌금",
+    "second_raw_response": null
+  },
+  {
+    "idx": 84,
+    "label": "벌금",
+    "pred": "벌금",
+    "first_pred": "벌금",
+    "second_pass_triggered": false,
+    "second_pass_target": null,
+    "second_pred": null,
+    "retrieved_labels": [
+      "벌금",
+      "벌금",
+      "벌금",
+      "벌금",
+      "벌금"
+    ],
+    "raw_response": "벌금",
+    "second_raw_response": null
+  },
+  {
+    "idx": 85,
+    "label": "벌금",
+    "pred": "벌금",
+    "first_pred": "벌금",
+    "second_pass_triggered": false,
+    "second_pass_target": null,
+    "second_pred": null,
+    "retrieved_labels": [
+      "벌금",
+      "벌금",
+      "벌금",
+      "벌금",
+      "벌금"
+    ],
+    "raw_response": "벌금",
+    "second_raw_response": null
+  },
+  {
+    "idx": 86,
+    "label": "벌금",
+    "pred": "벌금",
+    "first_pred": "벌금",
+    "second_pass_triggered": false,
+    "second_pass_target": null,
+    "second_pred": null,
+    "retrieved_labels": [
+      "벌금",
+      "벌금",
+      "징역",
+      "벌금",
+      "징역"
+    ],
+    "raw_response": "벌금",
+    "second_raw_response": null
+  },
+  {
+    "idx": 87,
+    "label": "징역",
+    "pred": "징역",
+    "first_pred": "징역",
+    "second_pass_triggered": false,
+    "second_pass_target": null,
+    "second_pred": null,
+    "retrieved_labels": [
+      "징역",
+      "벌금",
+      "벌금",
+      "벌금",
+      "징역"
+    ],
+    "raw_response": "징역",
+    "second_raw_response": null
+  },
+  {
+    "idx": 88,
+    "label": "징역",
+    "pred": "징역",
+    "first_pred": "징역",
+    "second_pass_triggered": false,
+    "second_pass_target": null,
+    "second_pred": null,
+    "retrieved_labels": [
+      "징역",
+      "징역",
+      "징역",
+      "벌금",
+      "징역"
+    ],
+    "raw_response": "징역",
+    "second_raw_response": null
+  },
+  {
+    "idx": 89,
+    "label": "벌금",
+    "pred": "벌금",
+    "first_pred": "벌금",
+    "second_pass_triggered": false,
+    "second_pass_target": null,
+    "second_pred": null,
+    "retrieved_labels": [
+      "벌금",
+      "벌금",
+      "벌금",
+      "징역",
+      "벌금"
+    ],
+    "raw_response": "벌금",
+    "second_raw_response": null
+  },
+  {
+    "idx": 90,
+    "label": "벌금",
+    "pred": "벌금",
+    "first_pred": "벌금",
+    "second_pass_triggered": false,
+    "second_pass_target": null,
+    "second_pred": null,
+    "retrieved_labels": [
+      "벌금",
+      "벌금",
+      "벌금",
+      "벌금",
+      "벌금"
+    ],
+    "raw_response": "벌금",
+    "second_raw_response": null
+  },
+  {
+    "idx": 91,
+    "label": "벌금",
+    "pred": "벌금",
+    "first_pred": "벌금",
+    "second_pass_triggered": false,
+    "second_pass_target": null,
+    "second_pred": null,
+    "retrieved_labels": [
+      "벌금",
+      "벌금",
+      "벌금",
+      "벌금",
+      "벌금"
+    ],
+    "raw_response": "벌금",
+    "second_raw_response": null
+  },
+  {
+    "idx": 92,
+    "label": "벌금",
+    "pred": "벌금",
+    "first_pred": "벌금",
+    "second_pass_triggered": false,
+    "second_pass_target": null,
+    "second_pred": null,
+    "retrieved_labels": [
+      "벌금",
+      "벌금",
+      "벌금",
+      "벌금",
+      "벌금"
+    ],
+    "raw_response": "벌금",
+    "second_raw_response": null
+  },
+  {
+    "idx": 93,
+    "label": "벌금",
+    "pred": "벌금",
+    "first_pred": "벌금",
+    "second_pass_triggered": false,
+    "second_pass_target": null,
+    "second_pred": null,
+    "retrieved_labels": [
+      "벌금",
+      "벌금",
+      "벌금",
+      "벌금",
+      "벌금"
+    ],
+    "raw_response": "벌금",
+    "second_raw_response": null
+  },
+  {
+    "idx": 94,
+    "label": "벌금",
+    "pred": "벌금",
+    "first_pred": "벌금",
+    "second_pass_triggered": false,
+    "second_pass_target": null,
+    "second_pred": null,
+    "retrieved_labels": [
+      "벌금",
+      "징역",
+      "벌금",
+      "벌금",
+      "징역"
+    ],
+    "raw_response": "벌금",
+    "second_raw_response": null
+  },
+  {
+    "idx": 95,
+    "label": "벌금",
+    "pred": "벌금",
+    "first_pred": "벌금",
+    "second_pass_triggered": false,
+    "second_pass_target": null,
+    "second_pred": null,
+    "retrieved_labels": [
+      "벌금",
+      "벌금",
+      "벌금",
+      "벌금",
+      "벌금"
+    ],
+    "raw_response": "벌금",
+    "second_raw_response": null
+  },
+  {
+    "idx": 96,
+    "label": "벌금",
+    "pred": "벌금",
+    "first_pred": "벌금",
+    "second_pass_triggered": false,
+    "second_pass_target": null,
+    "second_pred": null,
+    "retrieved_labels": [
+      "벌금",
+      "벌금",
+      "벌금",
+      "벌금",
+      "벌금"
+    ],
+    "raw_response": "벌금",
+    "second_raw_response": null
+  },
+  {
+    "idx": 97,
+    "label": "징역",
+    "pred": "징역",
+    "first_pred": "벌금",
+    "second_pass_triggered": true,
+    "second_pass_target": "징역",
+    "second_pred": "징역",
+    "retrieved_labels": [
+      "징역",
+      "벌금",
+      "징역",
+      "징역",
+      "징역"
+    ],
+    "raw_response": "벌금",
+    "second_raw_response": "징역"
+  },
+  {
+    "idx": 98,
+    "label": "벌금",
+    "pred": "벌금",
+    "first_pred": "벌금",
+    "second_pass_triggered": false,
+    "second_pass_target": null,
+    "second_pred": null,
+    "retrieved_labels": [
+      "벌금",
+      "벌금",
+      "징역",
+      "벌금",
+      "징역"
+    ],
+    "raw_response": "벌금",
+    "second_raw_response": null
+  },
+  {
+    "idx": 99,
+    "label": "벌금",
+    "pred": "벌금",
+    "first_pred": "벌금",
+    "second_pass_triggered": false,
+    "second_pass_target": null,
+    "second_pred": null,
+    "retrieved_labels": [
+      "벌금",
+      "벌금",
+      "벌금",
+      "벌금",
+      "벌금"
+    ],
+    "raw_response": "벌금",
+    "second_raw_response": null
+  },
+  {
+    "idx": 100,
+    "label": "벌금",
+    "pred": "벌금",
+    "first_pred": "벌금",
+    "second_pass_triggered": false,
+    "second_pass_target": null,
+    "second_pred": null,
+    "retrieved_labels": [
+      "벌금",
+      "벌금",
+      "벌금",
+      "벌금",
+      "벌금"
+    ],
+    "raw_response": "벌금",
+    "second_raw_response": null
+  },
+  {
+    "idx": 101,
+    "label": "벌금",
+    "pred": "벌금",
+    "first_pred": "벌금",
+    "second_pass_triggered": false,
+    "second_pass_target": null,
+    "second_pred": null,
+    "retrieved_labels": [
+      "벌금",
+      "벌금",
+      "벌금",
+      "벌금",
+      "징역"
+    ],
+    "raw_response": "벌금",
+    "second_raw_response": null
+  },
+  {
+    "idx": 102,
+    "label": "벌금",
+    "pred": "벌금",
+    "first_pred": "벌금",
+    "second_pass_triggered": false,
+    "second_pass_target": null,
+    "second_pred": null,
+    "retrieved_labels": [
+      "벌금",
+      "벌금",
+      "벌금",
+      "벌금",
+      "벌금"
+    ],
+    "raw_response": "벌금",
+    "second_raw_response": null
+  },
+  {
+    "idx": 103,
+    "label": "벌금",
+    "pred": "벌금",
+    "first_pred": "벌금",
+    "second_pass_triggered": false,
+    "second_pass_target": null,
+    "second_pred": null,
+    "retrieved_labels": [
+      "벌금",
+      "벌금",
+      "벌금",
+      "벌금",
+      "벌금"
+    ],
+    "raw_response": "벌금",
+    "second_raw_response": null
+  },
+  {
+    "idx": 104,
+    "label": "벌금",
+    "pred": "벌금",
+    "first_pred": "벌금",
+    "second_pass_triggered": false,
+    "second_pass_target": null,
+    "second_pred": null,
+    "retrieved_labels": [
+      "벌금",
+      "벌금",
+      "벌금",
+      "벌금",
+      "벌금"
+    ],
+    "raw_response": "벌금",
+    "second_raw_response": null
+  },
+  {
+    "idx": 105,
+    "label": "벌금",
+    "pred": "벌금",
+    "first_pred": "벌금",
+    "second_pass_triggered": false,
+    "second_pass_target": null,
+    "second_pred": null,
+    "retrieved_labels": [
+      "벌금",
+      "벌금",
+      "벌금",
+      "벌금",
+      "벌금"
+    ],
+    "raw_response": "벌금",
+    "second_raw_response": null
+  },
+  {
+    "idx": 106,
+    "label": "벌금",
+    "pred": "벌금",
+    "first_pred": "벌금",
+    "second_pass_triggered": false,
+    "second_pass_target": null,
+    "second_pred": null,
+    "retrieved_labels": [
+      "벌금",
+      "벌금",
+      "벌금",
+      "벌금",
+      "벌금"
+    ],
+    "raw_response": "벌금",
+    "second_raw_response": null
+  },
+  {
+    "idx": 107,
+    "label": "벌금",
+    "pred": "벌금",
+    "first_pred": "벌금",
+    "second_pass_triggered": false,
+    "second_pass_target": null,
+    "second_pred": null,
+    "retrieved_labels": [
+      "벌금",
+      "벌금",
+      "벌금",
+      "벌금",
+      "벌금"
+    ],
+    "raw_response": "벌금",
+    "second_raw_response": null
+  },
+  {
+    "idx": 108,
+    "label": "벌금",
+    "pred": "벌금",
+    "first_pred": "벌금",
+    "second_pass_triggered": false,
+    "second_pass_target": null,
+    "second_pred": null,
+    "retrieved_labels": [
+      "벌금",
+      "벌금",
+      "벌금",
+      "벌금",
+      "벌금"
+    ],
+    "raw_response": "벌금",
+    "second_raw_response": null
+  },
+  {
+    "idx": 109,
+    "label": "징역",
+    "pred": "징역",
+    "first_pred": "징역",
+    "second_pass_triggered": false,
+    "second_pass_target": null,
+    "second_pred": null,
+    "retrieved_labels": [
+      "징역",
+      "징역",
+      "징역",
+      "징역",
+      "징역"
+    ],
+    "raw_response": "징역",
+    "second_raw_response": null
+  },
+  {
+    "idx": 110,
+    "label": "벌금",
+    "pred": "벌금",
+    "first_pred": "벌금",
+    "second_pass_triggered": false,
+    "second_pass_target": null,
+    "second_pred": null,
+    "retrieved_labels": [
+      "벌금",
+      "벌금",
+      "징역",
+      "벌금",
+      "벌금"
+    ],
+    "raw_response": "벌금",
+    "second_raw_response": null
+  },
+  {
+    "idx": 111,
+    "label": "벌금",
+    "pred": "벌금",
+    "first_pred": "벌금",
+    "second_pass_triggered": false,
+    "second_pass_target": null,
+    "second_pred": null,
+    "retrieved_labels": [
+      "벌금",
+      "벌금",
+      "벌금",
+      "벌금",
+      "벌금"
+    ],
+    "raw_response": "벌금",
+    "second_raw_response": null
+  },
+  {
+    "idx": 112,
+    "label": "벌금",
+    "pred": "벌금",
+    "first_pred": "벌금",
+    "second_pass_triggered": false,
+    "second_pass_target": null,
+    "second_pred": null,
+    "retrieved_labels": [
+      "벌금",
+      "벌금",
+      "벌금",
+      "벌금",
+      "징역"
+    ],
+    "raw_response": "벌금",
+    "second_raw_response": null
+  },
+  {
+    "idx": 113,
+    "label": "징역",
+    "pred": "징역",
+    "first_pred": "징역",
+    "second_pass_triggered": false,
+    "second_pass_target": null,
+    "second_pred": null,
+    "retrieved_labels": [
+      "징역",
+      "징역",
+      "징역",
+      "징역",
+      "징역"
+    ],
+    "raw_response": "징역",
+    "second_raw_response": null
+  },
+  {
+    "idx": 114,
+    "label": "벌금",
+    "pred": "벌금",
+    "first_pred": "벌금",
+    "second_pass_triggered": false,
+    "second_pass_target": null,
+    "second_pred": null,
+    "retrieved_labels": [
+      "벌금",
+      "벌금",
+      "벌금",
+      "벌금",
+      "벌금"
+    ],
+    "raw_response": "벌금",
+    "second_raw_response": null
+  },
+  {
+    "idx": 115,
+    "label": "벌금",
+    "pred": "벌금",
+    "first_pred": "벌금",
+    "second_pass_triggered": false,
+    "second_pass_target": null,
+    "second_pred": null,
+    "retrieved_labels": [
+      "벌금",
+      "벌금",
+      "벌금",
+      "벌금",
+      "벌금"
+    ],
+    "raw_response": "벌금",
+    "second_raw_response": null
+  },
+  {
+    "idx": 116,
+    "label": "벌금",
+    "pred": "벌금",
+    "first_pred": "벌금",
+    "second_pass_triggered": false,
+    "second_pass_target": null,
+    "second_pred": null,
+    "retrieved_labels": [
+      "벌금",
+      "벌금",
+      "벌금",
+      "벌금",
+      "벌금"
+    ],
+    "raw_response": "벌금",
+    "second_raw_response": null
+  },
+  {
+    "idx": 117,
+    "label": "벌금",
+    "pred": "벌금",
+    "first_pred": "벌금",
+    "second_pass_triggered": false,
+    "second_pass_target": null,
+    "second_pred": null,
+    "retrieved_labels": [
+      "징역",
+      "벌금",
+      "벌금",
+      "징역",
+      "징역"
+    ],
+    "raw_response": "벌금",
+    "second_raw_response": null
+  },
+  {
+    "idx": 118,
+    "label": "벌금",
+    "pred": "벌금",
+    "first_pred": "벌금",
+    "second_pass_triggered": false,
+    "second_pass_target": null,
+    "second_pred": null,
+    "retrieved_labels": [
+      "벌금",
+      "벌금",
+      "벌금",
+      "벌금",
+      "벌금"
+    ],
+    "raw_response": "벌금",
+    "second_raw_response": null
+  },
+  {
+    "idx": 119,
+    "label": "징역",
+    "pred": "벌금",
+    "first_pred": "벌금",
+    "second_pass_triggered": false,
+    "second_pass_target": null,
+    "second_pred": null,
+    "retrieved_labels": [
+      "벌금",
+      "벌금",
+      "벌금",
+      "징역",
+      "징역"
+    ],
+    "raw_response": "벌금",
+    "second_raw_response": null
+  },
+  {
+    "idx": 120,
+    "label": "벌금",
+    "pred": "벌금",
+    "first_pred": "벌금",
+    "second_pass_triggered": false,
+    "second_pass_target": null,
+    "second_pred": null,
+    "retrieved_labels": [
+      "벌금",
+      "벌금",
+      "벌금",
+      "벌금",
+      "벌금"
+    ],
+    "raw_response": "벌금",
+    "second_raw_response": null
+  },
+  {
+    "idx": 121,
+    "label": "벌금",
+    "pred": "벌금",
+    "first_pred": "벌금",
+    "second_pass_triggered": false,
+    "second_pass_target": null,
+    "second_pred": null,
+    "retrieved_labels": [
+      "벌금",
+      "벌금",
+      "벌금",
+      "벌금",
+      "벌금"
+    ],
+    "raw_response": "벌금",
+    "second_raw_response": null
+  },
+  {
+    "idx": 122,
+    "label": "벌금",
+    "pred": "벌금",
+    "first_pred": "벌금",
+    "second_pass_triggered": false,
+    "second_pass_target": null,
+    "second_pred": null,
+    "retrieved_labels": [
+      "벌금",
+      "벌금",
+      "벌금",
+      "벌금",
+      "벌금"
+    ],
+    "raw_response": "벌금",
+    "second_raw_response": null
+  },
+  {
+    "idx": 123,
+    "label": "징역",
+    "pred": "징역",
+    "first_pred": "벌금",
+    "second_pass_triggered": true,
+    "second_pass_target": "징역",
+    "second_pred": "징역",
+    "retrieved_labels": [
+      "징역",
+      "벌금",
+      "징역",
+      "징역",
+      "징역"
+    ],
+    "raw_response": "벌금",
+    "second_raw_response": "징역"
+  },
+  {
+    "idx": 124,
+    "label": "징역",
+    "pred": "징역",
+    "first_pred": "징역",
+    "second_pass_triggered": false,
+    "second_pass_target": null,
+    "second_pred": null,
+    "retrieved_labels": [
+      "징역",
+      "징역",
+      "징역",
+      "징역",
+      "징역"
+    ],
+    "raw_response": "징역",
+    "second_raw_response": null
+  },
+  {
+    "idx": 125,
+    "label": "벌금",
+    "pred": "벌금",
+    "first_pred": "벌금",
+    "second_pass_triggered": false,
+    "second_pass_target": null,
+    "second_pred": null,
+    "retrieved_labels": [
+      "벌금",
+      "벌금",
+      "벌금",
+      "벌금",
+      "벌금"
+    ],
+    "raw_response": "벌금",
+    "second_raw_response": null
+  },
+  {
+    "idx": 126,
+    "label": "징역",
+    "pred": "징역",
+    "first_pred": "징역",
+    "second_pass_triggered": false,
+    "second_pass_target": null,
+    "second_pred": null,
+    "retrieved_labels": [
+      "징역",
+      "벌금",
+      "징역",
+      "벌금",
+      "벌금"
+    ],
+    "raw_response": "징역",
+    "second_raw_response": null
+  },
+  {
+    "idx": 127,
+    "label": "벌금",
+    "pred": "벌금",
+    "first_pred": "벌금",
+    "second_pass_triggered": false,
+    "second_pass_target": null,
+    "second_pred": null,
+    "retrieved_labels": [
+      "벌금",
+      "벌금",
+      "벌금",
+      "벌금",
+      "벌금"
+    ],
+    "raw_response": "벌금",
+    "second_raw_response": null
+  },
+  {
+    "idx": 128,
+    "label": "징역",
+    "pred": "징역",
+    "first_pred": "징역",
+    "second_pass_triggered": false,
+    "second_pass_target": null,
+    "second_pred": null,
+    "retrieved_labels": [
+      "벌금",
+      "징역",
+      "벌금",
+      "징역",
+      "징역"
+    ],
+    "raw_response": "징역",
+    "second_raw_response": null
+  },
+  {
+    "idx": 129,
+    "label": "벌금",
+    "pred": "벌금",
+    "first_pred": "벌금",
+    "second_pass_triggered": false,
+    "second_pass_target": null,
+    "second_pred": null,
+    "retrieved_labels": [
+      "벌금",
+      "벌금",
+      "벌금",
+      "벌금",
+      "벌금"
+    ],
+    "raw_response": "벌금",
+    "second_raw_response": null
+  },
+  {
+    "idx": 130,
+    "label": "벌금",
+    "pred": "벌금",
+    "first_pred": "벌금",
+    "second_pass_triggered": false,
+    "second_pass_target": null,
+    "second_pred": null,
+    "retrieved_labels": [
+      "벌금",
+      "벌금",
+      "벌금",
+      "벌금",
+      "벌금"
+    ],
+    "raw_response": "벌금",
+    "second_raw_response": null
+  },
+  {
+    "idx": 131,
+    "label": "벌금",
+    "pred": "벌금",
+    "first_pred": "벌금",
+    "second_pass_triggered": false,
+    "second_pass_target": null,
+    "second_pred": null,
+    "retrieved_labels": [
+      "벌금",
+      "벌금",
+      "벌금",
+      "벌금",
+      "벌금"
+    ],
+    "raw_response": "벌금",
+    "second_raw_response": null
+  },
+  {
+    "idx": 132,
+    "label": "벌금",
+    "pred": "벌금",
+    "first_pred": "벌금",
+    "second_pass_triggered": false,
+    "second_pass_target": null,
+    "second_pred": null,
+    "retrieved_labels": [
+      "벌금",
+      "벌금",
+      "징역",
+      "벌금",
+      "징역"
+    ],
+    "raw_response": "벌금",
+    "second_raw_response": null
+  },
+  {
+    "idx": 133,
+    "label": "징역",
+    "pred": "징역",
+    "first_pred": "징역",
+    "second_pass_triggered": false,
+    "second_pass_target": null,
+    "second_pred": null,
+    "retrieved_labels": [
+      "벌금",
+      "징역",
+      "징역",
+      "징역",
+      "징역"
+    ],
+    "raw_response": "징역",
+    "second_raw_response": null
+  },
+  {
+    "idx": 134,
+    "label": "벌금",
+    "pred": "벌금",
+    "first_pred": "벌금",
+    "second_pass_triggered": false,
+    "second_pass_target": null,
+    "second_pred": null,
+    "retrieved_labels": [
+      "벌금",
+      "벌금",
+      "벌금",
+      "벌금",
+      "징역"
+    ],
+    "raw_response": "벌금",
+    "second_raw_response": null
+  },
+  {
+    "idx": 135,
+    "label": "벌금",
+    "pred": "벌금",
+    "first_pred": "벌금",
+    "second_pass_triggered": false,
+    "second_pass_target": null,
+    "second_pred": null,
+    "retrieved_labels": [
+      "벌금",
+      "벌금",
+      "벌금",
+      "벌금",
+      "징역"
+    ],
+    "raw_response": "벌금",
+    "second_raw_response": null
+  },
+  {
+    "idx": 136,
+    "label": "벌금",
+    "pred": "벌금",
+    "first_pred": "벌금",
+    "second_pass_triggered": false,
+    "second_pass_target": null,
+    "second_pred": null,
+    "retrieved_labels": [
+      "벌금",
+      "벌금",
+      "벌금",
+      "벌금",
+      "벌금"
+    ],
+    "raw_response": "벌금",
+    "second_raw_response": null
+  },
+  {
+    "idx": 137,
+    "label": "벌금",
+    "pred": "벌금",
+    "first_pred": "벌금",
+    "second_pass_triggered": false,
+    "second_pass_target": null,
+    "second_pred": null,
+    "retrieved_labels": [
+      "벌금",
+      "벌금",
+      "벌금",
+      "벌금",
+      "벌금"
+    ],
+    "raw_response": "벌금",
+    "second_raw_response": null
+  },
+  {
+    "idx": 138,
+    "label": "벌금",
+    "pred": "벌금",
+    "first_pred": "벌금",
+    "second_pass_triggered": false,
+    "second_pass_target": null,
+    "second_pred": null,
+    "retrieved_labels": [
+      "벌금",
+      "벌금",
+      "벌금",
+      "벌금",
+      "벌금"
+    ],
+    "raw_response": "벌금",
+    "second_raw_response": null
+  },
+  {
+    "idx": 139,
+    "label": "벌금",
+    "pred": "벌금",
+    "first_pred": "벌금",
+    "second_pass_triggered": false,
+    "second_pass_target": null,
+    "second_pred": null,
+    "retrieved_labels": [
+      "벌금",
+      "벌금",
+      "벌금",
+      "벌금",
+      "벌금"
+    ],
+    "raw_response": "벌금",
+    "second_raw_response": null
+  },
+  {
+    "idx": 140,
+    "label": "벌금",
+    "pred": "벌금",
+    "first_pred": "벌금",
+    "second_pass_triggered": false,
+    "second_pass_target": null,
+    "second_pred": null,
+    "retrieved_labels": [
+      "징역",
+      "징역",
+      "벌금",
+      "벌금",
+      "벌금"
+    ],
+    "raw_response": "벌금",
+    "second_raw_response": null
+  },
+  {
+    "idx": 141,
+    "label": "벌금",
+    "pred": "벌금",
+    "first_pred": "벌금",
+    "second_pass_triggered": false,
+    "second_pass_target": null,
+    "second_pred": null,
+    "retrieved_labels": [
+      "벌금",
+      "벌금",
+      "벌금",
+      "벌금",
+      "벌금"
+    ],
+    "raw_response": "벌금",
+    "second_raw_response": null
+  },
+  {
+    "idx": 142,
+    "label": "징역",
+    "pred": "징역",
+    "first_pred": "징역",
+    "second_pass_triggered": false,
+    "second_pass_target": null,
+    "second_pred": null,
+    "retrieved_labels": [
+      "징역",
+      "벌금",
+      "징역",
+      "징역",
+      "징역"
+    ],
+    "raw_response": "징역",
+    "second_raw_response": null
+  },
+  {
+    "idx": 143,
+    "label": "벌금",
+    "pred": "벌금",
+    "first_pred": "벌금",
+    "second_pass_triggered": false,
+    "second_pass_target": null,
+    "second_pred": null,
+    "retrieved_labels": [
+      "벌금",
+      "징역",
+      "벌금",
+      "징역",
+      "징역"
+    ],
+    "raw_response": "벌금",
+    "second_raw_response": null
+  },
+  {
+    "idx": 144,
+    "label": "벌금",
+    "pred": "벌금",
+    "first_pred": "벌금",
+    "second_pass_triggered": false,
+    "second_pass_target": null,
+    "second_pred": null,
+    "retrieved_labels": [
+      "벌금",
+      "벌금",
+      "벌금",
+      "벌금",
+      "벌금"
+    ],
+    "raw_response": "벌금",
+    "second_raw_response": null
+  },
+  {
+    "idx": 145,
+    "label": "벌금",
+    "pred": "벌금",
+    "first_pred": "벌금",
+    "second_pass_triggered": false,
+    "second_pass_target": null,
+    "second_pred": null,
+    "retrieved_labels": [
+      "벌금",
+      "벌금",
+      "징역",
+      "벌금",
+      "벌금"
+    ],
+    "raw_response": "벌금",
+    "second_raw_response": null
+  },
+  {
+    "idx": 146,
+    "label": "벌금",
+    "pred": "벌금",
+    "first_pred": "벌금",
+    "second_pass_triggered": false,
+    "second_pass_target": null,
+    "second_pred": null,
+    "retrieved_labels": [
+      "벌금",
+      "벌금",
+      "벌금",
+      "벌금",
+      "벌금"
+    ],
+    "raw_response": "벌금",
+    "second_raw_response": null
+  }
+]

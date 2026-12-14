@@ -1,0 +1,6 @@
+# (선택) 임베딩 재생성용 — GPU 권장, Python 3.11에서 검증
+torch==2.5.1
+transformers==4.51.3
+sentence-transformers==4.1.0
+numpy
+tqdm

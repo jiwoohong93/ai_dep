@@ -1,0 +1,8 @@
+# Python 3.9 — 추론(rag_judger.py) 및 평가
+openai==1.109.1
+numpy==1.24.4
+tqdm==4.68.2
+torch==2.4.1
+# 데이터 전처리(prepare_data.py)와 데이터 내려받기
+datasets
+gdown
